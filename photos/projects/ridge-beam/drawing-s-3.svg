@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" class="dw" viewBox="0 0 760 505" role="img" aria-label="Long section along the ridge. The existing rafter heel line sags toward mid-length. The new beam is straight, set below the lowest point, with ridge ties between the beam and the rafters at every pair. Post P1 stands 1 foot in from the lake gable, P2 at the edge of the loft stairs, and P3 about 2 feet in from the rear gable, spliced just below the loft floor. P1 and P2 are identical posts on base plates, P1 on the existing slab and P2 on a new footing; P3 stands on a steel plate across the trench. All three put the beam at the same height, so it is level. A dashed line shows the collar ties, which sag with the rafters. One or two lower collar ties are removed so the LVL plies can be lifted in from inside."><style>:root{
+  --paper:#f5f6f4; --sheet:#ffffff; --ink:#1b2229; --muted:#56616b; --rule:#d3d8db;
+  --existing:#8a939a; --existing-fill:#e8ebed; --buildup:#f0eee8; --conc:#e2e0da;
+  --new:#1d5bcc; --new-fill:#dde7fa; --flag:#a85908; --flag-fill:#fbecd8;
+  --steel:#55616c; --steel-fill:#d9dee2;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+} svg{background:#fff;} /* drawings */
+.dw { display:block; width:100%; min-width:640px; height:auto; color:var(--ink); font-family:var(--f-display); font-stretch:85%; }
+.dw text { fill:currentColor; font-size:12.5px; }
+.dw .t-h { font-size:15px; font-weight:700; }
+.dw .t-s { fill:var(--muted); font-size:12px; }
+.dw .t-new { fill:var(--new); font-weight:600; }
+.dw .t-flag { fill:var(--flag); font-weight:600; }
+.dw .t-mono { font-family:var(--f-mono); font-size:11.5px; }
+.dw .ex { stroke:var(--existing); stroke-width:1.5; fill:none; }
+.dw .ex-w { stroke:var(--existing); stroke-width:4; fill:none; }
+.dw .ex-r { stroke:var(--existing); stroke-width:5; fill:none; stroke-linejoin:round; }
+.dw .exf { fill:var(--existing-fill); stroke:var(--existing); stroke-width:1; }
+.dw .ghost { stroke:var(--existing); stroke-width:1; stroke-dasharray:4 4; fill:none; }
+.dw .dash { stroke-dasharray:6 4; }
+.dw .nw { fill:var(--new-fill); stroke:var(--new); stroke-width:1.5; }
+.dw .nw-solid { fill:var(--new); }
+.dw .ln-new { stroke:var(--new); stroke-width:1.75; fill:none; }
+.dw .ln-flag { stroke:var(--flag); stroke-width:1.75; fill:none; }
+.dw .alt { fill:none; stroke:var(--flag); stroke-width:1.5; stroke-dasharray:4 3; }
+.dw .foot { fill:none; stroke:var(--new); stroke-width:1.2; stroke-dasharray:5 4; }
+.dw .conc { fill:var(--conc); stroke:var(--existing); stroke-width:1; }
+.dw .loft { fill:var(--existing-fill); }
+.dw .raf { stroke:var(--existing); stroke-width:.8; stroke-dasharray:2 5; opacity:.7; }
+.dw .cl { stroke:var(--muted); stroke-width:1; stroke-dasharray:14 4 2 4; fill:none; }
+.dw .dim, .dw .lead { stroke:var(--muted); stroke-width:.8; fill:none; }
+.dw .steel { fill:var(--steel); }
+.dw .steel-o { fill:none; stroke:var(--steel); stroke-width:1.5; }
+.dw .steel-f { fill:var(--steel-fill); stroke:var(--steel); stroke-width:1.2; }
+.dw .grout { fill:var(--muted); opacity:.4; }
+.dw .buildup { fill:var(--buildup); stroke:var(--existing); stroke-width:.8; }
+.dw .ink { fill:var(--ink); }
+.dw .anchor { stroke:var(--ink); stroke-width:2.5; }
+.dw .ply { stroke:var(--new); stroke-width:.8; stroke-dasharray:3 3; }
+.dw .strap { fill:var(--new); opacity:.85; }
+.dw .tiebox { fill:var(--new-fill); stroke:var(--new); stroke-width:1.5; fill-opacity:.92; }
+.dw .key circle { fill:var(--sheet); stroke:var(--ink); stroke-width:1; }
+.dw .key text { font-family:var(--f-mono); font-size:11px; font-weight:500; text-anchor:middle; dominant-baseline:central; }
+.dw .tag circle { fill:var(--sheet); stroke:var(--new); stroke-width:1.5; }
+.dw .tag text { fill:var(--new); font-family:var(--f-mono); font-size:11px; font-weight:500; text-anchor:middle; dominant-baseline:central; }
+.dw .tag.alt-tag circle { stroke:var(--flag); stroke-dasharray:3 2; }
+.dw .tag.alt-tag text { fill:var(--flag); }
+.dw .mk-flag { fill:var(--flag); } .dw .mk-new { fill:var(--new); }
+.dw .js { fill:var(--sheet); stroke:var(--ink); stroke-width:1.5; }
+.dw .anc { fill:var(--ink); }
+.dw .gh { fill:var(--sheet); stroke:var(--new); stroke-width:1.5; }
+.dw .patch { fill:var(--conc); stroke:var(--flag); stroke-width:1; stroke-dasharray:4 3; }
+.dw .jig { fill:var(--sheet); stroke:var(--ink); stroke-width:1.5; }
+.dw .hid { fill:none; stroke:var(--new); stroke-width:1.3; stroke-dasharray:4 3; }
+
+ .dw{min-width:0;}</style>
+          <defs><marker id="s3n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="mk-new"/></marker></defs>
+          <text x="90" y="66" class="t-h">Lake-side gable</text>
+          <text x="586" y="66" class="t-h" text-anchor="end">Rear gable</text>
+          <text x="100" y="90" class="t-s">Rafter heels, sag to scale</text>
+          <text x="390" y="90" class="t-new">Ridge ties every 24 in</text>
+          <line x1="90" y1="97.6" x2="90" y2="400" class="ex-w"/>
+          <line x1="586" y1="97.6" x2="586" y2="400" class="ex-w"/>
+          <path d="M90 97.6 Q338 107.4 586 97.6" class="ex"/>
+          <g class="nw-solid">
+            <rect x="120.5" y="101.9" width="3" height="9.7"/><rect x="152.5" y="101.9" width="3" height="9.7"/><rect x="184.5" y="101.9" width="3" height="9.7"/><rect x="216.5" y="101.9" width="3" height="9.7"/><rect x="248.5" y="101.9" width="3" height="9.7"/><rect x="280.5" y="101.9" width="3" height="9.7"/><rect x="312.5" y="101.9" width="3" height="9.7"/><rect x="344.5" y="101.9" width="3" height="9.7"/><rect x="376.5" y="101.9" width="3" height="9.7"/><rect x="408.5" y="101.9" width="3" height="9.7"/><rect x="440.5" y="101.9" width="3" height="9.7"/><rect x="472.5" y="101.9" width="3" height="9.7"/><rect x="504.5" y="101.9" width="3" height="9.7"/><rect x="536.5" y="101.9" width="3" height="9.7"/><rect x="568.5" y="101.9" width="3" height="9.7"/>
+          </g>
+          <rect x="92" y="111.6" width="245" height="15.8" class="nw"/>
+          <rect x="339" y="111.6" width="245" height="15.8" class="nw"/>
+          <rect x="322" y="116.5" width="32" height="6" class="strap"/>
+          <text x="215" y="119.5" text-anchor="middle" dominant-baseline="central">B1 · 5¼ × 11⅞ LVL</text>
+          <text x="440" y="119.5" text-anchor="middle" dominant-baseline="central">B2 · continuous over P3</text>
+          <path d="M92 127.8 Q338 136 584 127.8" class="ex dash"/>
+          <line x1="150" y1="142" x2="158" y2="131.5" class="lead"/>
+          <text x="118" y="154" class="t-s">Collar ties (dashed) sag with the roof:</text>
+          <text x="118" y="168" class="t-s">3⅜ in under the beam at P2, closer</text>
+          <text x="118" y="182" class="t-s">near the gables; 1–2 removed</text>
+          <rect x="341" y="262" width="207" height="6" class="exf"/>
+          <rect x="560" y="262" width="26" height="6" class="exf"/>
+          <rect x="510" y="268" width="8" height="132" class="exf"/>
+          <text x="347" y="254" class="t-s">brace P2 to stair framing</text>
+          <text x="360" y="286" class="t-s">Loft floor</text>
+          <text x="505" y="336" class="t-s" text-anchor="end">Utility room wall</text>
+          <rect x="103" y="127.4" width="6" height="267.6" class="nw"/>
+          <rect x="335" y="127.4" width="6" height="267.6" class="nw"/>
+          <rect x="551" y="127.4" width="6" height="268.6" class="nw"/>
+          <rect x="545" y="271" width="18" height="4" class="nw-solid"/>
+          <line x1="524" y1="298" x2="546" y2="276" class="lead"/>
+          <text x="505" y="304" class="t-new" text-anchor="end">P3 splice</text>
+          <rect x="80" y="400" width="516" height="12" class="conc"/>
+          <rect x="312.5" y="400" width="51" height="17" class="conc"/>
+          <rect x="97" y="395" width="18" height="5" class="nw"/>
+          <rect x="329" y="395" width="18" height="5" class="nw"/>
+          <rect x="528.5" y="396" width="51" height="4" class="nw"/>
+          <text x="94" y="426" class="t-s">Base plate (S-5)</text>
+          <text x="204" y="426" class="t-s">Existing slab</text>
+          <text x="338" y="430" class="t-s" text-anchor="middle">Base plate (S-5)</text>
+          <text x="338" y="443" class="t-s" text-anchor="middle">on new footing</text>
+          <text x="540" y="426" class="t-s" text-anchor="middle">Plate across trench (S-7)</text>
+          <g class="tag"><circle cx="124" cy="382" r="12"/><text x="124" y="382">P1</text></g>
+          <g class="tag"><circle cx="356" cy="382" r="12"/><text x="356" y="382">P2</text></g>
+          <g class="tag"><circle cx="572" cy="382" r="12"/><text x="572" y="382">P3</text></g>
+          <line x1="62" y1="127.4" x2="62" y2="400" class="dim"/>
+          <line x1="58" y1="131.4" x2="66" y2="123.4" class="dim"/><line x1="58" y1="404" x2="66" y2="396" class="dim"/>
+          <text x="56" y="268" text-anchor="end" class="t-mono">≈16′-0″</text>
+          <line x1="90" y1="458" x2="586" y2="458" class="dim"/>
+          <line x1="86" y1="462" x2="94" y2="454" class="dim"/><line x1="102" y1="462" x2="110" y2="454" class="dim"/><line x1="334" y1="462" x2="342" y2="454" class="dim"/><line x1="582" y1="462" x2="590" y2="454" class="dim"/>
+          <text x="84" y="451" text-anchor="end" class="t-mono">1′-0″</text>
+          <text x="222" y="451" text-anchor="middle" class="t-mono">14′-6″</text>
+          <text x="462" y="451" text-anchor="middle" class="t-mono">15′-6″</text>
+          <line x1="338" y1="488" x2="586" y2="488" class="dim"/>
+          <line x1="334" y1="492" x2="342" y2="484" class="dim"/><line x1="550" y1="492" x2="558" y2="484" class="dim"/><line x1="582" y1="492" x2="590" y2="484" class="dim"/>
+          <text x="446" y="481" text-anchor="middle" class="t-mono">≈13′-6″</text>
+          <text x="570" y="481" text-anchor="middle" class="t-mono">≈2′</text>
+        </svg>

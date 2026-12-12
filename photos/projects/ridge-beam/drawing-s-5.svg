@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" class="dw" viewBox="0 0 760 390" role="img" aria-label="Left: elevation of the P2 U-cap. The ends of beams B1 and B2 meet in a 12-inch welded steel U-cap, on a loose half-inch bearing plate, on top of a 4 by 4 steel tube post, with two bolts through each beam end and a strap across the joint. Right: section of the post base. A base plate with four anchors sits on a half-inch grout bed on the structural concrete. The floor build-up is cut back around it."><style>:root{
+  --paper:#f5f6f4; --sheet:#ffffff; --ink:#1b2229; --muted:#56616b; --rule:#d3d8db;
+  --existing:#8a939a; --existing-fill:#e8ebed; --buildup:#f0eee8; --conc:#e2e0da;
+  --new:#1d5bcc; --new-fill:#dde7fa; --flag:#a85908; --flag-fill:#fbecd8;
+  --steel:#55616c; --steel-fill:#d9dee2;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+} svg{background:#fff;} /* drawings */
+.dw { display:block; width:100%; min-width:640px; height:auto; color:var(--ink); font-family:var(--f-display); font-stretch:85%; }
+.dw text { fill:currentColor; font-size:12.5px; }
+.dw .t-h { font-size:15px; font-weight:700; }
+.dw .t-s { fill:var(--muted); font-size:12px; }
+.dw .t-new { fill:var(--new); font-weight:600; }
+.dw .t-flag { fill:var(--flag); font-weight:600; }
+.dw .t-mono { font-family:var(--f-mono); font-size:11.5px; }
+.dw .ex { stroke:var(--existing); stroke-width:1.5; fill:none; }
+.dw .ex-w { stroke:var(--existing); stroke-width:4; fill:none; }
+.dw .ex-r { stroke:var(--existing); stroke-width:5; fill:none; stroke-linejoin:round; }
+.dw .exf { fill:var(--existing-fill); stroke:var(--existing); stroke-width:1; }
+.dw .ghost { stroke:var(--existing); stroke-width:1; stroke-dasharray:4 4; fill:none; }
+.dw .dash { stroke-dasharray:6 4; }
+.dw .nw { fill:var(--new-fill); stroke:var(--new); stroke-width:1.5; }
+.dw .nw-solid { fill:var(--new); }
+.dw .ln-new { stroke:var(--new); stroke-width:1.75; fill:none; }
+.dw .ln-flag { stroke:var(--flag); stroke-width:1.75; fill:none; }
+.dw .alt { fill:none; stroke:var(--flag); stroke-width:1.5; stroke-dasharray:4 3; }
+.dw .foot { fill:none; stroke:var(--new); stroke-width:1.2; stroke-dasharray:5 4; }
+.dw .conc { fill:var(--conc); stroke:var(--existing); stroke-width:1; }
+.dw .loft { fill:var(--existing-fill); }
+.dw .raf { stroke:var(--existing); stroke-width:.8; stroke-dasharray:2 5; opacity:.7; }
+.dw .cl { stroke:var(--muted); stroke-width:1; stroke-dasharray:14 4 2 4; fill:none; }
+.dw .dim, .dw .lead { stroke:var(--muted); stroke-width:.8; fill:none; }
+.dw .steel { fill:var(--steel); }
+.dw .steel-o { fill:none; stroke:var(--steel); stroke-width:1.5; }
+.dw .steel-f { fill:var(--steel-fill); stroke:var(--steel); stroke-width:1.2; }
+.dw .grout { fill:var(--muted); opacity:.4; }
+.dw .buildup { fill:var(--buildup); stroke:var(--existing); stroke-width:.8; }
+.dw .ink { fill:var(--ink); }
+.dw .anchor { stroke:var(--ink); stroke-width:2.5; }
+.dw .ply { stroke:var(--new); stroke-width:.8; stroke-dasharray:3 3; }
+.dw .strap { fill:var(--new); opacity:.85; }
+.dw .tiebox { fill:var(--new-fill); stroke:var(--new); stroke-width:1.5; fill-opacity:.92; }
+.dw .key circle { fill:var(--sheet); stroke:var(--ink); stroke-width:1; }
+.dw .key text { font-family:var(--f-mono); font-size:11px; font-weight:500; text-anchor:middle; dominant-baseline:central; }
+.dw .tag circle { fill:var(--sheet); stroke:var(--new); stroke-width:1.5; }
+.dw .tag text { fill:var(--new); font-family:var(--f-mono); font-size:11px; font-weight:500; text-anchor:middle; dominant-baseline:central; }
+.dw .tag.alt-tag circle { stroke:var(--flag); stroke-dasharray:3 2; }
+.dw .tag.alt-tag text { fill:var(--flag); }
+.dw .mk-flag { fill:var(--flag); } .dw .mk-new { fill:var(--new); }
+.dw .js { fill:var(--sheet); stroke:var(--ink); stroke-width:1.5; }
+.dw .anc { fill:var(--ink); }
+.dw .gh { fill:var(--sheet); stroke:var(--new); stroke-width:1.5; }
+.dw .patch { fill:var(--conc); stroke:var(--flag); stroke-width:1; stroke-dasharray:4 3; }
+.dw .jig { fill:var(--sheet); stroke:var(--ink); stroke-width:1.5; }
+.dw .hid { fill:none; stroke:var(--new); stroke-width:1.3; stroke-dasharray:4 3; }
+
+ .dw{min-width:0;}</style>
+          <text x="190" y="30" class="t-h" text-anchor="middle">P2 U-cap: two beam ends</text>
+          <text x="190" y="48" class="t-s" text-anchor="middle">Elevation along the ridge</text>
+          <line x1="142" y1="153" x2="238" y2="153" class="dim"/>
+          <line x1="138" y1="157" x2="146" y2="149" class="dim"/><line x1="186" y1="157" x2="194" y2="149" class="dim"/><line x1="234" y1="157" x2="242" y2="149" class="dim"/>
+          <text x="166" y="146" text-anchor="middle" class="t-mono">6″</text>
+          <text x="214" y="146" text-anchor="middle" class="t-mono">6″</text>
+          <rect x="40" y="163" width="149" height="95" class="nw"/>
+          <rect x="191" y="163" width="149" height="95" class="nw"/>
+          <text x="80" y="220" text-anchor="middle" class="t-new">B1</text>
+          <text x="300" y="220" text-anchor="middle" class="t-new">B2</text>
+          <rect x="122" y="183" width="136" height="6" class="strap"/>
+          <line x1="96" y1="162" x2="126" y2="183" class="lead"/>
+          <text x="30" y="158">strap across joint</text>
+          <rect x="142" y="200" width="96" height="64" class="steel-o"/>
+          <g class="ink"><circle cx="166" cy="214" r="4"/><circle cx="166" cy="238" r="4"/><circle cx="214" cy="214" r="4"/><circle cx="214" cy="238" r="4"/></g>
+          <rect x="144" y="258" width="92" height="4" class="steel-f"/>
+          <rect x="142" y="262" width="96" height="2" class="steel"/>
+          <rect x="174" y="264" width="32" height="82" class="steel-f"/>
+          <line x1="177" y1="264" x2="177" y2="346" class="steel-o" stroke-width="1"/>
+          <line x1="203" y1="264" x2="203" y2="346" class="steel-o" stroke-width="1"/>
+          <path d="M166 346 L176 340 L186 352 L196 340 L206 352 L214 346" class="dim"/>
+          <line x1="244" y1="278" x2="238" y2="236" class="lead"/>
+          <text x="248" y="284">Welded U-cap</text>
+          <line x1="244" y1="296" x2="235" y2="261" class="lead"/>
+          <text x="248" y="302">Bearing plate + shims</text>
+          <line x1="244" y1="316" x2="207" y2="316" class="lead"/>
+          <text x="248" y="320">HSS 4×4×¼</text>
+          <text x="190" y="378" text-anchor="middle" class="t-s">Bolts 3 in from each beam end</text>
+
+          <line x1="380" y1="16" x2="380" y2="380" stroke="var(--rule)" stroke-width="1"/>
+
+          <text x="570" y="30" class="t-h" text-anchor="middle">P1 and P2 base</text>
+          <text x="570" y="48" class="t-s" text-anchor="middle">Section</text>
+          <path d="M548 96 L558 90 L568 102 L578 90 L588 102 L594 96" class="dim"/>
+          <rect x="554" y="96" width="32" height="140" class="steel-f"/>
+          <line x1="557" y1="96" x2="557" y2="236" class="steel-o" stroke-width="1"/>
+          <line x1="583" y1="96" x2="583" y2="236" class="steel-o" stroke-width="1"/>
+          <text x="596" y="130">HSS post</text>
+          <rect x="410" y="248" width="330" height="64" class="conc"/>
+          <rect x="410" y="224" width="88" height="24" class="buildup"/>
+          <rect x="642" y="224" width="98" height="24" class="buildup"/>
+          <rect x="510" y="242" width="120" height="6" class="grout"/>
+          <rect x="514" y="236" width="112" height="6" class="steel"/>
+          <line x1="538" y1="230" x2="538" y2="290" class="anchor"/>
+          <line x1="602" y1="230" x2="602" y2="290" class="anchor"/>
+          <rect x="533" y="230" width="10" height="6" class="ink"/>
+          <rect x="597" y="230" width="10" height="6" class="ink"/>
+          <line x1="470" y1="326" x2="530" y2="246" class="lead"/>
+          <text x="410" y="342">Grout bed screeded to final height</text>
+          <g class="ink"><circle cx="430" cy="294" r="3"/><circle cx="460" cy="294" r="3"/><circle cx="490" cy="294" r="3"/><circle cx="520" cy="294" r="3"/><circle cx="570" cy="294" r="3"/><circle cx="620" cy="294" r="3"/><circle cx="650" cy="294" r="3"/><circle cx="680" cy="294" r="3"/><circle cx="710" cy="294" r="3"/></g>
+          <line x1="618" y1="196" x2="608" y2="235" class="lead"/>
+          <text x="620" y="192">Base plate + 4 anchors</text>
+          <line x1="636" y1="216" x2="628" y2="244" class="lead"/>
+          <text x="620" y="212">Grout bed, about ½ in</text>
+          <text x="410" y="214">Floor build-up cut back</text>
+          <text x="418" y="272" class="t-s">Slab or footing</text>
+        </svg>
