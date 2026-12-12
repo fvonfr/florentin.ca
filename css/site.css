@@ -1,0 +1,25 @@
+/* Shared look for the project pages (matches the original inline styles). */
+body { font-family: 'Lato', sans-serif; background-color: #f7f7f7; color: #333; margin: 0; padding: 20px; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 20px; max-width: 800px; margin: 0 auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1); background-color: white; border-radius: 8px; }
+header h1 { margin: 0; font-size: 1.8em; color: #0077b5; }
+nav a { text-decoration: none; color: #333; padding: 0 15px; font-weight: bold; transition: color 0.2s; }
+nav a:hover { color: #0077b5; }
+.container { max-width: 800px; margin: 20px auto; padding: 20px; background-color: white; border-radius: 8px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+.container > h1 { font-size: 2em; margin-bottom: 10px; }
+h2 { font-size: 1.5em; color: #0077b5; margin-top: 40px; }
+p, li { font-size: 1.1em; line-height: 1.6; }
+.lede { font-size: 1.2em; color: #555; }
+.inline-image { display: block; margin: 30px auto 10px; max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+.caption { text-align: center; color: #777; font-size: 0.95em; margin-bottom: 30px; }
+.two-up { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 30px 0 10px; }
+.two-up figure { flex: 1 1 300px; margin: 0; }
+.two-up img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+.two-up figcaption { text-align: center; color: #777; font-size: 0.95em; margin-top: 8px; }
+.cta-box { background: #f0f8ff; border: 2px solid #0077b5; border-radius: 10px; padding: 20px; margin: 30px 0; text-align: center; }
+.cta-box a.btn { font-size: 1.1em; padding: 10px 26px; }
+.song { margin: 30px 0; }
+.song img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+.song audio { width: 100%; margin-top: 10px; }
+.song h3 { font-size: 1.2em; margin-top: 14px; }
+.diagram { width: 100%; height: auto; margin: 20px 0; }
+.note { color: #777; font-size: 0.95em; }

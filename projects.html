@@ -106,6 +106,11 @@
             margin-top: 10px;
         }
 
+
+        .group { font-size: 1.3em; color: #0077b5; text-align: left; border-bottom: 1px solid #e5e5e5; padding-bottom: 6px; margin: 40px 0 25px; }
+        .small-project { text-align: left; background: #f9fbfd; border-radius: 8px; padding: 15px 20px; }
+        .small-project h2 { font-size: 1.25em; }
+
         .back-link {
             text-decoration: none;
             color: #0077b5;
@@ -130,7 +135,70 @@
     <div class="content">
         <h1>My Projects</h1>
 
-        <!-- Electric Outboard Project with Video Thumbnail -->
+        <h2 class="group">New in 2026</h2>
+
+        <div class="project">
+            <a href="projects/follow-the-blue.html">
+                <img src="photos/projects/follow-the-blue-forest.jpg" alt="A blue-robed mage in a night forest lit by blue wisps" loading="lazy">
+            </a>
+            <h2>Follow the Blue</h2>
+            <p>A browser game where you cast spells by drawing runes. It begins on a night walk, following blue wisps through the woods to a hidden library where your training starts.</p>
+            <a href="projects/follow-the-blue.html" class="project-link">Read more</a>
+        </div>
+
+        <div class="project">
+            <a href="projects/stock-whisperer.html">
+                <img src="photos/projects/stock-whisperer-card.svg" alt="Diagram: gather, tag, synthesize, review" loading="lazy">
+            </a>
+            <h2>Stock Whisperer</h2>
+            <p>Can a language model read the news like an analyst? Every hour Stock Whisperer pulls market news and company filings, works out which companies each story could touch, and has an AI build and revise a running thesis for each one. It runs on a Raspberry Pi and trades on paper only.</p>
+            <a href="projects/stock-whisperer.html" class="project-link">Read more</a>
+        </div>
+
+        <div class="project">
+            <a href="projects/cloudspire.html">
+                <img src="photos/projects/cloudspire-render.jpg" alt="Blender render of a pale tower with many spires" loading="lazy" style="max-width:340px">
+            </a>
+            <h2>Cloudspire</h2>
+            <p>An agent that builds a 3D world from a written spec. I describe a colossal sky tower in rules and a reference image; the agent turns it into a world file, Blender builds it, renders it, critiques the render and revises.</p>
+            <a href="projects/cloudspire.html" class="project-link">Read more</a>
+        </div>
+
+<!-- Hyacinth Project -->
+        <div class="project">
+          <a href="projects/themesong.html">
+            <video src="photos/themesong/Midnight on Absolute Avenue.mp4" autoplay loop muted playsinline></video>
+          </a>
+          <h2>Hyacinth: Music from Images</h2>
+          <p>Hyacinth turns a photo of a pet, a memory, or a place into a full song that captures it. Built with OpenAI, Suno, and a Raspberry Pi. New this year: songs for fantasy scenes and for my game.</p>
+          <a href="projects/themesong.html" class="project-link">Read more</a>
+        </div>
+
+<!-- Creative Writing with AI Project -->
+        <div class="project">
+          <a href="projects/creative-writing.html">
+            <img src="photos/writing-thumbnail.png" alt="Writing with AI" />
+          </a>
+          <h2>Writing with AI</h2>
+          <p>Writers’ Room, a team of AI agents that help me write a crime thriller, plus my thriller cycle in progress and an earlier short story.</p>
+          <a href="projects/creative-writing.html" class="project-link">Read more</a>
+        </div>
+        
+        <h2 class="group">Agent experiments</h2>
+
+        <div class="project small-project">
+            <h2>Ariadne: an AI decision layer for robots</h2>
+            <p>What if the robot’s hard problem isn’t moving, but knowing what to do next? Ariadne is a prototype where a language model decides and existing modules (localization, navigation) do the work, starting on a drone platform.</p>
+        </div>
+
+        <div class="project small-project">
+            <h2>Cogitator</h2>
+            <p>A persistent agent you give a goal to and walk away from. It breaks the goal into sub-goals, researches and writes, keeps within a dollar budget, and leaves you the results and a map of what it did.</p>
+        </div>
+
+        <h2 class="group">Builds</h2>
+
+<!-- Electric Outboard Project with Video Thumbnail -->
         <div class="project">
             <a href="projects/electric-outboard.html">
                 <video src="photos/sailboat-tacking.mp4" autoplay loop muted playsinline></video>
@@ -140,7 +208,7 @@
             <a href="projects/electric-outboard.html" class="project-link">Read more</a>
         </div>
 
-        <!-- Electric Folding Bike Project -->
+<!-- Electric Folding Bike Project -->
         <div class="project">
             <a href="projects/ebike.html">
                 <img src="photos/ebike-thumbnail.png" alt="Electric Folding Bike Project Thumbnail">
@@ -148,26 +216,6 @@
             <h2>Electric Folding Bike Conversion</h2>
             <p>Converting a folding bike into a fully electric ride. Explore the design, challenges, and the results of this project!</p>
             <a href="projects/ebike.html" class="project-link">Read more</a>
-        </div>
-        
-        <!-- ThemeSong Project -->
-        <div class="project">
-          <a href="projects/themesong.html">
-            <video src="photos/themesong/Midnight on Absolute Avenue.mp4" autoplay loop muted playsinline></video>
-          </a>
-          <h2>Using AI to Generate Music from Images</h2>
-          <p>Upload a photo of a pet, a memory, or a place — and get back a full song that captures it. Built with OpenAI, Suno, and a Raspberry Pi.</p>
-          <a href="projects/themesong.html" class="project-link">Read more</a>
-        </div>
-
-        <!-- Creative Writing with AI Project -->
-        <div class="project">
-          <a href="projects/creative-writing.html">
-            <img src="photos/writing-thumbnail.png" alt="Creative Writing Thumbnail" />
-          </a>
-          <h2>Creative Writing with AI</h2>
-          <p>A quick experiment using GPT-4.5 for writing a short sci-fi story.</p>
-          <a href="projects/creative-writing.html" class="project-link">Read more</a>
         </div>
         
         <p><a href="index.html" class="back-link">← Back to Home</a></p>

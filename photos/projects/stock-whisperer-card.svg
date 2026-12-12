@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 760 210" width="760" height="210" role="img" aria-labelledby="swTitle swDesc" xmlns="http://www.w3.org/2000/svg">
+      <title id="swTitle">Stock Whisperer pipeline</title>
+      <desc id="swDesc">News and company filings flow into four steps: gather, tag, synthesize and review, ending in paper trades.</desc>
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0077b5"/></marker></defs>
+      <g font-family="Lato, Helvetica, Arial, sans-serif" text-anchor="middle">
+        <rect width="760" height="210" fill="#ffffff"/>
+        <rect x="10" y="20" width="160" height="80" rx="10" fill="#f0f8ff" stroke="#0077b5" stroke-width="2"/>
+        <text x="90" y="55" font-size="18" font-weight="700" fill="#0077b5">1. Gather</text>
+        <text x="90" y="80" font-size="13" fill="#555">news and filings, hourly</text>
+        <rect x="200" y="20" width="160" height="80" rx="10" fill="#f0f8ff" stroke="#0077b5" stroke-width="2"/>
+        <text x="280" y="55" font-size="18" font-weight="700" fill="#0077b5">2. Tag</text>
+        <text x="280" y="80" font-size="13" fill="#555">which companies it touches</text>
+        <rect x="390" y="20" width="160" height="80" rx="10" fill="#f0f8ff" stroke="#0077b5" stroke-width="2"/>
+        <text x="470" y="55" font-size="18" font-weight="700" fill="#0077b5">3. Synthesize</text>
+        <text x="470" y="80" font-size="13" fill="#555">update each thesis</text>
+        <rect x="580" y="20" width="160" height="80" rx="10" fill="#f0f8ff" stroke="#0077b5" stroke-width="2"/>
+        <text x="660" y="55" font-size="18" font-weight="700" fill="#0077b5">4. Review</text>
+        <text x="660" y="80" font-size="13" fill="#555">act on paper, or wait</text>
+        <line x1="170" y1="60" x2="198" y2="60" stroke="#0077b5" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="360" y1="60" x2="388" y2="60" stroke="#0077b5" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="550" y1="60" x2="578" y2="60" stroke="#0077b5" stroke-width="2" marker-end="url(#arr)"/>
+        <path d="M660,100 C660,170 470,170 470,104" fill="none" stroke="#0077b5" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arr)"/>
+        <text x="565" y="185" font-size="13" fill="#555">each new story revises the thesis</text>
+      </g>
+    </svg>

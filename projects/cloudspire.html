@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloudspire - Florentin von Frankenberg</title>
+  <meta name="description" content="An agent that builds a 3D world from a written spec.">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/site.css" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GH5WZ3FJB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0GH5WZ3FJB');
+  </script>
+</head>
+<body>
+
+  <header>
+    <h1>Florentin von Frankenberg</h1>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../photos.html">Photos</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Cloudspire</h1>
+    <p class="lede">An agent that builds a 3D world from a written spec. I describe a colossal sky tower in rules and a reference image; the agent turns it into a world file, Blender builds it, renders it, critiques the render and revises.</p>
+
+    <div class="two-up">
+      <figure><img src="../photos/projects/cloudspire-reference.jpg" alt="Painted reference image of a vast white and gold tower rising through clouds, with waterfalls and trees on its terraces" loading="lazy"><figcaption>The reference image I gave it.</figcaption></figure>
+      <figure><img src="../photos/projects/cloudspire-render.jpg" alt="Blender render of a pale blue and cream tower with many spires, ledges and hanging greenery" loading="lazy"><figcaption>One of the agent’s own renders, around its thirtieth try.</figcaption></figure>
+    </div>
+
+    <h2>How it works</h2>
+    <ul>
+      <li><strong>Spec:</strong> I write the tower as a set of rules, plus a reference image.</li>
+      <li><strong>Build:</strong> the agent turns the spec into a world file, and Blender builds the model from it.</li>
+      <li><strong>Look:</strong> Blender renders it, and the agent looks at its own render next to the reference.</li>
+      <li><strong>Revise:</strong> it writes down what’s off and changes the world file, then goes round again.</li>
+    </ul>
+
+    <img src="../photos/projects/cloudspire-render-close.jpg" alt="Close-up render looking up at a tower's buttress, with gold caps on its columns" class="inline-image" loading="lazy" style="max-width:420px">
+    <p class="caption">A close-up render the agent uses to check details.</p>
+
+    <h2>Why</h2>
+    <p>I wanted to see whether an agent could work the way a person does: build, look, judge, fix. The render-and-critique loop is what lets it improve from one round to the next.</p>
+
+    <p><a href="../projects.html" class="btn btn-primary mt-4">← Back to Projects</a></p>
+  </div>
+</body>
+</html>

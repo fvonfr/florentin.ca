@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Follow the Blue - Florentin von Frankenberg</title>
+  <meta name="description" content="A browser game where you cast spells by drawing runes.">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/site.css" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GH5WZ3FJB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0GH5WZ3FJB');
+  </script>
+</head>
+<body>
+
+  <header>
+    <h1>Florentin von Frankenberg</h1>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../photos.html">Photos</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Follow the Blue</h1>
+    <p class="lede">A browser game where you cast spells by drawing runes. It begins on a night walk, following blue wisps through the woods to a hidden library where your training starts.</p>
+
+    <img src="../photos/projects/follow-the-blue-forest.jpg" alt="Top-down view of a blue-robed mage in a night forest, with glowing blue wisps among the trees" class="inline-image">
+    <p class="caption">Night woods, with the blue wisps to follow.</p>
+
+    <div class="cta-box">
+      <p class="mb-3">It runs in your browser on a computer or a phone. Nothing to install.</p>
+      <a href="https://wizard-duel-b69.pages.dev/" class="btn btn-primary" target="_blank" rel="noopener">Play Follow the Blue</a>
+    </div>
+
+    <h2>What it is</h2>
+    <p>You start with no magic, just a stick. A stranger by his fire tells you to follow the blue, and the wisps lead you through the woods to the Scriptorium, where you learn eight runes. From there the world opens up: a warden to face, creatures in the woods, duels against other mages, and places to explore with a friend.</p>
+
+    <h2>How to play</h2>
+    <ul>
+      <li>Draw a rune with your mouse or your finger, and the game reads the shape and casts the spell.</li>
+      <li>Each rune is a different spell: fire, frost, lightning, wards, reflection and more.</li>
+      <li>Two people can play together, in a duel or exploring side by side.</li>
+    </ul>
+
+    <h2>How it’s built</h2>
+    <p>Plain Canvas 2D and WebAudio in the browser, with no game engine and no build step. The rune reading, spell effects and sound are all written from scratch. I built it with Claude Code as my pair programmer, one version at a time; this is version nine.</p>
+
+    <h2>The theme song</h2>
+    <p>The game has its own title song, made with my <a href="themesong.html">Hyacinth</a> app.</p>
+    <audio controls preload="none" style="width:100%">
+      <source src="../photos/themesong/follow-the-blue.mp3" type="audio/mpeg">
+    </audio>
+
+    <h2>Credits</h2>
+    <p class="note">The spell particles and sound effects are free CC0 assets, credited with thanks: Kenney (kenney.nl) and creators on OpenGameArt, including LEGIT Audio, EZduzziteh, rubberduck, AntumDeluge, artisticdude and WuxiaScrub. The music and story paintings are my own.</p>
+
+    <p><a href="../projects.html" class="btn btn-primary mt-4">← Back to Projects</a></p>
+  </div>
+</body>
+</html>

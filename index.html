@@ -127,6 +127,16 @@
             box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
         }
     
+
+        /* Newest projects strip */
+        .latest { max-width: 800px; margin: 30px auto 0; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+        .latest h2 { font-size: 1.4em; color: #0077b5; margin: 0 0 15px; }
+        .latest-grid { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        .latest-grid a { flex: 1 1 200px; max-width: 250px; text-decoration: none; color: #333; font-weight: bold; }
+        .latest-grid img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 8px; transition: transform 0.2s; }
+        .latest-grid a:hover img { transform: translateY(-2px); }
+        .latest-grid a:hover span { color: #0077b5; }
+
         /* Mobile-friendly adjustments */
         @media (max-width: 600px) {
             .sections {
@@ -156,9 +166,20 @@
     <!-- Intro Section with Photo, Description, and LinkedIn Button -->
     <div class="intro">
         <img src="photos/profile.jpg" alt="Florentin's photo">
-        <p>I’m Florentin—a Product Manager and engineer with a passion for exploring how technology can solve real-world challenges and enhance daily life. I’m drawn to robotics, innovative personal transportation, and finding ways to blend the outdoors with tech. This page is where I share my projects, interests, and the ideas I’m excited about.</p>
+        <p>Product manager and engineer working on robots that see, decide and move. After hours I build things with AI: a browser game you play by drawing runes, an app that turns a photo into a song, and agents that plan and act on their own. This is where I share them, along with time on the water and in the woods.</p>
         <!-- LinkedIn Button with Unified Styling -->
         <a href="https://www.linkedin.com/in/florentin-von-frankenberg/" target="_blank">Connect with me on LinkedIn</a>
+    </div>
+
+
+    <!-- Newest projects -->
+    <div class="latest">
+        <h2>Latest projects</h2>
+        <div class="latest-grid">
+            <a href="projects/follow-the-blue.html"><img src="photos/projects/follow-the-blue-forest.jpg" alt="A blue-robed mage standing in a night forest lit by blue wisps" loading="lazy"><span>Follow the Blue</span></a>
+            <a href="projects/themesong.html"><img src="photos/projects/hyacinth-tile.jpg" alt="The Hyacinth logo, a blue hyacinth flower" loading="lazy"><span>Hyacinth</span></a>
+            <a href="projects/cloudspire.html"><img src="photos/projects/cloudspire-render.jpg" alt="A rendered 3D model of a tall pale tower with spires" loading="lazy"><span>Cloudspire</span></a>
+        </div>
     </div>
 
     <!-- Links to Other Sections -->

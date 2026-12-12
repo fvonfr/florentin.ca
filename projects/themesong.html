@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Using AI to Generate Music from Images - Florentin von Frankenberg</title>
+  <title>Hyacinth: Music from Images - Florentin von Frankenberg</title>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
 
@@ -101,6 +101,9 @@
       border-top: 1px solid #ccc;
       margin: 40px 0;
     }
+    .song-img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-top: 10px; }
+    .song-audio { width: 100%; margin: 12px 0 20px; }
+      .hyacinth-logo { display: block; height: 160px; width: auto; margin: 0 auto 10px; }
   </style>
 </head>
 <body>
@@ -116,10 +119,11 @@
   </header>
 
   <div class="container">
-    <h1>Using AI to Generate Music from Images</h1>
+    <img class="hyacinth-logo" src="../photos/projects/hyacinth-logo.png" alt="The Hyacinth logo, a blue hyacinth flower">
+    <h1>Hyacinth: Music from Images</h1>
     <p class="text-muted">What would your favourite photo <em>sound</em> like?</p>
 
-    <p>ThemeSong answers a simple question: given an image — a pet, a memory, a place, a person — what music would it be? Upload a photo, and within a minute you get back a full song generated to match it.</p>
+    <p>Hyacinth (formerly ThemeSong) answers a simple question: given an image — a pet, a memory, a place, a person — what music would it be? Upload a photo, and within a minute you get back a full song generated to match it.</p>
 
     <p>Under the hood, OpenAI interprets the image and crafts a detailed prompt for Suno, which then generates the track. The whole thing runs on a Raspberry Pi in my living room, exposed via a Cloudflare tunnel, with a Python backend handling image ingestion, user accounts, and API orchestration.</p>
 
@@ -143,6 +147,28 @@
     <video class="demo-video" controls>
       <source src="../photos/themesong/Frozen Horizons.mp4" type="video/mp4">
     </video>
+
+    <hr />
+
+    <h2>New songs from 2026</h2>
+    <p>This year I started using Hyacinth for fantasy scenes. Each song below came from the picture above it.</p>
+
+    <h2>Follow the Blue</h2>
+    <a href="follow-the-blue.html"><img class="song-img" src="../photos/projects/follow-the-blue-forest.jpg" alt="A blue-robed mage in a night forest lit by blue wisps" loading="lazy"></a>
+    <audio class="song-audio" controls preload="none"><source src="../photos/themesong/follow-the-blue.mp3" type="audio/mpeg"></audio>
+    <p class="text-muted">The title song of <a href="follow-the-blue.html">Follow the Blue</a>, my rune-drawing browser game.</p>
+
+    <h2>Gryphon Over Vale</h2>
+    <img class="song-img" src="../photos/themesong/gryphon-over-vale.jpg" alt="A gryphon flying past a white sky tower covered in vines, above a valley of lakes" loading="lazy">
+    <audio class="song-audio" controls preload="none"><source src="../photos/themesong/gryphon-over-vale.mp3" type="audio/mpeg"></audio>
+
+    <h2>Skyward Gargoyles</h2>
+    <img class="song-img" src="../photos/themesong/skyward-gargoyles.jpg" alt="A stone gargoyle on the balcony of a garden tower high above the clouds" loading="lazy">
+    <audio class="song-audio" controls preload="none"><source src="../photos/themesong/skyward-gargoyles.mp3" type="audio/mpeg"></audio>
+
+    <h2>Pillars Above the Mist</h2>
+    <img class="song-img" src="../photos/themesong/pillars-above-the-mist.jpg" alt="A tiled walkway beside slender white spires, looking out over mountains and mist" loading="lazy">
+    <audio class="song-audio" controls preload="none"><source src="../photos/themesong/pillars-above-the-mist.mp3" type="audio/mpeg"></audio>
 
     <p class="mt-4"><a href="../projects.html" class="btn btn-primary">← Back to Projects</a></p>
   </div>
