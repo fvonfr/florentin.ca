@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Aiwë 3D viewer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ink:#15191d;--panel:rgba(255,255,255,.94);--line:#d5dade;--acc:#d23b26}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;font:15px/1.4 "Source Sans 3",system-ui,sans-serif;color:var(--ink)}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ui{position:fixed;left:10px;top:10px;width:min(330px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+#ui h1{font-size:18px;margin:0 0 2px;font-weight:700}
+#ui p{margin:2px 0 8px;font-size:13.5px;color:#4d555d}
+#ui h2{font-size:13px;margin:10px 0 5px;font-weight:700;color:#4d555d}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:14px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.sw{width:44px;padding:0}
+#hide{width:100%;margin-top:10px;background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+#fold{position:absolute;right:8px;top:8px;min-height:32px;padding:2px 10px}
+#ui.min .body{display:none}
+#hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(20,24,28,.82);color:#fff;padding:8px 14px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+#hint.show{opacity:1}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-size:17px;color:#4d555d}
+@media(max-width:600px){#ui{top:auto;bottom:10px;max-height:46%}}
+@media(prefers-reduced-motion:reduce){#hint{transition:none}}
+</style></head><body>
+<div id="load">Loading the 3D model… <noscript>Enable JavaScript to view the model. <a href="../aiwe-schematic.html">View the drawings instead.</a></noscript></div>
+<canvas id="c"></canvas>
+<div id="ui">
+<h1>Aiwë in 3D</h1>
+<button id="fold" aria-expanded="true">Fold</button>
+<div class="body">
+<p><a href="../../shadow-of-victory.html">← Back to the story</a> · <a href="../aiwe-schematic.html">Drawings</a></p><p>Fictional working model of the original and lengthened designs; later hull changes are not shown.</p>
+<p>Built to the spec's real dimensions. Drag to turn; pinch or scroll to zoom; two fingers or right-drag to move.</p>
+<h2>Views</h2>
+<div class="row" id="views"></div>
+<h2>Lens</h2>
+<div class="row" id="lens"></div>
+<h2>Ship</h2>
+<div class="row" id="ship"></div>
+<h2>Show</h2>
+<div class="row" id="show"></div>
+<h2>Look</h2>
+<div class="row" id="look"></div>
+<h2>Background</h2>
+<div class="row" id="bg"></div>
+<button id="hide">Hide controls for a screenshot</button>
+<p style="margin-top:8px">To get the controls back, double-tap the picture or press H.</p>
+</div></div>
+<div id="hint"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="aiwe-model.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const canvas = $('c');
+const st = Object.assign({ ketil: true, net: true, lines: true, figures: true, groundfig: true, ground: true, outlines: false, clay: false, bg: 'white', fov: 40, sharp: false, view: 'q3' },
+  (window.claude && window.claude.hot && window.claude.hot.data) || {});
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(st.fov, 1, 0.05, 2000);
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.screenSpacePanning = true;
+controls.minDistance = 0.2; controls.maxDistance = 400;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f85, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.95);
+sun.position.set(30, 45, 25); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, near: 1, far: 140 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+scene.add(sun);
+
+const S = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.7, metalness: 0 }, o || {}));
+const PAL = {
+  tint: { env: 0xc9cdd2, band: 0xaeb5bc, fin: 0xb4bbc2, rudder: 0xd3d7db, wood: 0xb98a55, woodLight: 0xd8b98e, metal: 0x6f757a, red: 0xc8402d, sand: 0xd9c48a, cage: 0xa07a4a, rope: 0x7d6e58, prop: 0xc79a62, fig: 0x3f454c, ground: 0xc9cbc2, line: 0x5a6066 },
+  clay: { env: 0xdedede, band: 0xcfcfcf, fin: 0xd2d2d2, rudder: 0xe4e4e4, wood: 0xc9c9c9, woodLight: 0xd8d8d8, metal: 0xa8a8a8, red: 0xd0d0d0, sand: 0xd4d4d4, cage: 0xb9b9b9, rope: 0x8f8f8f, prop: 0xcacaca, fig: 0x7a7a7a, ground: 0xcfd0cc, line: 0x8a8a8a }
+};
+const mats = {};
+for (const k of Object.keys(PAL.tint)) mats[k] = k === 'line' ? new THREE.LineBasicMaterial({ color: PAL.tint.line, transparent: true, opacity: 0.55 }) : S(PAL.tint[k], k === 'env' || k === 'band' ? { roughness: 0.5 } : k === 'metal' ? { metalness: 0.35, roughness: 0.5 } : {});
+mats.env.side = THREE.DoubleSide; mats.band.side = THREE.DoubleSide; mats.wood.side = THREE.DoubleSide;
+const edgeMat = new THREE.LineBasicMaterial({ color: 0x222629 });
+
+let model = null, edges = [];
+function applyPalette() {
+  const p = st.clay ? PAL.clay : PAL.tint;
+  for (const k in p) mats[k].color.setHex(p[k]);
+}
+function rebuild() {
+  if (model) { scene.remove(model); model.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+  edges = [];
+  model = AiweModel.build(THREE, { ketil: st.ketil, mats });
+  model.traverse(o => {
+    if (o.isMesh && (o.geometry.type === 'BoxGeometry' || o.geometry.type === 'ExtrudeGeometry' || o.name === 'hull')) {
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 28), edgeMat);
+      e.userData.edge = true; o.add(e); edges.push(e);
+    }
+  });
+  scene.add(model); refresh();
+}
+function refresh() {
+  if (!model) return;
+  model.traverse(o => {
+    const p = o.userData.part;
+    if (p === 'net') o.visible = st.net;
+    else if (p === 'lines') o.visible = st.lines;
+    else if (p === 'figures') o.visible = st.figures;
+    else if (p === 'groundfig') o.visible = st.groundfig;
+    else if (p === 'ground') o.visible = st.ground;
+  });
+  edges.forEach(e => e.visible = st.outlines);
+  applyPalette();
+  const bgs = { white: 0xffffff, grey: 0x8c9196, green: 0x00b140, blue: 0x0047bb, dark: 0x1b1f24 };
+  scene.background = new THREE.Color(bgs[st.bg]);
+  document.body.style.background = '#' + bgs[st.bg].toString(16).padStart(6, '0');
+  camera.fov = st.fov; camera.updateProjectionMatrix();
+  resize(); save(); drawButtons();
+}
+
+const C = [0, 7.5, 0];
+const VIEWS = {
+  side: { label: 'Side', p: [0, 7, 58], t: C },
+  q3: { label: 'Front ¾', p: [36, 13, 36], t: C },
+  rear: { label: 'Rear ¾', p: [-38, 11, 34], t: C },
+  front: { label: 'Head-on', p: [52, 7, 0.01], t: C },
+  above: { label: 'Above', p: [0.01, 62, 10], t: C },
+  below: { label: 'Below', p: [4, -30, 9], t: [0, 7, 0], ground: false },
+  ground: { label: 'From the field', p: [24, 1.7, 24], t: [0, 7, 0] },
+  deck: { label: 'From the deck', deck: true },
+  stern: { label: 'Engine and screws', p: [-14, 3.2, 9], t: [-5.5, 1.6, 0] }
+};
+function go(k) {
+  const v = VIEWS[k]; st.view = k;
+  if (v.deck) {
+    const e = new THREE.Vector3(5.5 - 4.6, 0.55 + 1.62, 0.25);
+    camera.position.copy(e); controls.target.set(e.x + 0.4, e.y + 0.12, e.z);
+    if (st.fov < 60) st.fov = 70;
+  } else {
+    camera.position.set(...v.p); controls.target.set(...v.t);
+    if (v.ground === false) { st.ground = false; st.groundfig = false; }
+  }
+  controls.update(); refresh();
+}
+
+function btn(parent, label, on, fn, cls) {
+  const b = document.createElement('button'); b.textContent = label; if (on) b.classList.add('on'); if (cls) b.className += ' ' + cls;
+  b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.onclick = fn; parent.appendChild(b); return b;
+}
+function drawButtons() {
+  const V = $('views'); V.innerHTML = ''; for (const k in VIEWS) btn(V, VIEWS[k].label, st.view === k, () => go(k));
+  const Ln = $('lens'); Ln.innerHTML = '';
+  [[25, 'Long lens'], [40, 'Normal'], [70, 'Wide']].forEach(([f, l]) => btn(Ln, l, st.fov === f, () => { st.fov = f; refresh(); }));
+  const Sh = $('ship'); Sh.innerHTML = '';
+  btn(Sh, '36 m, after Ketil', st.ketil, () => { st.ketil = true; rebuild(); });
+  btn(Sh, '33 m, as built', !st.ketil, () => { st.ketil = false; rebuild(); });
+  const W = $('show'); W.innerHTML = '';
+  [['net', 'Net'], ['lines', 'Suspension lines'], ['figures', 'People aboard'], ['groundfig', 'Person on the ground'], ['ground', 'Ground']].forEach(([k, l]) => btn(W, l, st[k], () => { st[k] = !st[k]; refresh(); }));
+  const Lk = $('look'); Lk.innerHTML = '';
+  btn(Lk, 'Colour', !st.clay, () => { st.clay = false; refresh(); });
+  btn(Lk, 'Plain clay', st.clay, () => { st.clay = true; refresh(); });
+  btn(Lk, 'Outlines', st.outlines, () => { st.outlines = !st.outlines; refresh(); });
+  btn(Lk, 'Extra sharp', st.sharp, () => { st.sharp = !st.sharp; refresh(); });
+  const B = $('bg'); B.innerHTML = '';
+  [['white', '#fff', 'White'], ['grey', '#8c9196', 'Grey'], ['green', '#00b140', 'Green screen'], ['blue', '#0047bb', 'Blue screen'], ['dark', '#1b1f24', 'Dark']].forEach(([k, c, l]) => {
+    const b = btn(B, '', st.bg === k, () => { st.bg = k; refresh(); }, 'sw'); b.style.background = c; b.title = l; b.setAttribute('aria-label', l);
+    if (st.bg === k) b.style.outline = '3px solid var(--acc)';
+  });
+}
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, st.sharp ? 3 : 2));
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+
+// hide / show UI
+const ui = $('ui'), hint = $('hint');
+function flash(t) { hint.textContent = t; hint.classList.add('show'); clearTimeout(flash.t); flash.t = setTimeout(() => hint.classList.remove('show'), 2200); }
+function setUI(v) { ui.style.display = v ? '' : 'none'; if (!v) flash('Double-tap or press H for controls'); }
+$('hide').onclick = () => setUI(false);
+$('fold').onclick = () => { const m = ui.classList.toggle('min'); $('fold').textContent = m ? 'Open' : 'Fold'; $('fold').setAttribute('aria-expanded', m ? 'false' : 'true'); };
+addEventListener('keydown', e => { if (e.key === 'h' || e.key === 'H') setUI(ui.style.display === 'none'); });
+let lastTap = 0, downAt = null;
+canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerup', e => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8) { lastTap = 0; return; }
+  const now = performance.now();
+  if (now - lastTap < 320) { setUI(ui.style.display === 'none'); lastTap = 0; } else lastTap = now;
+});
+canvas.addEventListener('dblclick', e => e.preventDefault());
+
+function save() {
+  const h = window.claude && window.claude.hot;
+  if (h) h.snapshot(() => ({ ...st, cam: camera.position.toArray(), tgt: controls.target.toArray() }));
+}
+controls.addEventListener('end', save);
+
+function loop() { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); }
+function start(d) {
+  $('load').remove();
+  rebuild();
+  if (d && d.cam) { camera.position.fromArray(d.cam); controls.target.fromArray(d.tgt); controls.update(); refresh(); }
+  else go(st.view === 'deck' ? 'q3' : st.view);
+  loop();
+}
+const H = window.claude && window.claude.hot;
+if (H && H.ready) H.ready(d => start(d || {})); else start((H && H.data) || {});
+}
+</script>
+</body></html>

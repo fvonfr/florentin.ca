@@ -29,3 +29,18 @@
   .fiction-item .card-copy { padding: 20px; }
   .fiction .reader-nav { justify-content: flex-start; }
 }
+
+/* Shadow of Victory companion pages */
+.fiction .shadow-companions {margin: 2rem 0 2.5rem;}
+.fiction .shadow-companion-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;}
+.fiction .shadow-companion-grid article {border:1px solid #dedfe2;border-radius:8px;padding:18px;background:#f8fafb;}
+.fiction .shadow-companion-grid h3 {font-size:1.15rem;margin:0 0 .4rem;}
+.fiction .shadow-companion-grid p {margin:0;}
+.fiction .tech {max-width:900px;margin:1.5rem auto;}
+.fiction .tech h2 {margin-top:2rem;font-size:1.5rem;}
+.fiction .tech .table-wrap {overflow-x:auto;margin:1rem 0;}
+.fiction .tech table {border-collapse:collapse;width:100%;font-size:.95rem;}
+.fiction .tech th,.fiction .tech td {padding:.65rem;border:1px solid #dbe1e5;vertical-align:top;}
+.fiction .tech th {background:#edf2f4;}
+.fiction .tech td:first-child {min-width:115px;}
+.fiction .map-preview {width:100%;height:auto;border:1px solid #dbe1e5;border-radius:8px;}
