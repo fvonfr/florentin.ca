@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "title": "The Shadow of Victory",
+  "sourceCommit": "22c18533dec645dce9874debbabf9811e52968ff",
+  "releasedOn": "2026-12-24",
+  "chapterCount": 30,
+  "includesPrologue": true,
+  "totalWords": 93040,
+  "books": [
+    {
+      "book": "I",
+      "words": 57601,
+      "sections": 21
+    },
+    {
+      "book": "II",
+      "words": 35439,
+      "sections": 10
+    }
+  ],
+  "chapters": [
+    {
+      "file": "fiction/shadow-of-victory/prologue.html",
+      "title": "Prologue: The Survey",
+      "book": "I",
+      "words": 3248,
+      "readingMinutes": 15
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-01.html",
+      "title": "Chapter One: The Wind and the Water",
+      "book": "I",
+      "words": 4257,
+      "readingMinutes": 19
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-02.html",
+      "title": "Chapter Two: An Old Name",
+      "book": "I",
+      "words": 2465,
+      "readingMinutes": 11
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-03.html",
+      "title": "Chapter Three: Above the Circle",
+      "book": "I",
+      "words": 2377,
+      "readingMinutes": 11
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-04.html",
+      "title": "Chapter Four: The Old Agreement",
+      "book": "I",
+      "words": 4464,
+      "readingMinutes": 20
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-05.html",
+      "title": "Chapter Five: The Empty Vault",
+      "book": "I",
+      "words": 3654,
+      "readingMinutes": 17
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-06.html",
+      "title": "Chapter Six: The Names in the Book",
+      "book": "I",
+      "words": 2842,
+      "readingMinutes": 13
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-07.html",
+      "title": "Chapter Seven: Departure",
+      "book": "I",
+      "words": 1336,
+      "readingMinutes": 6
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-08.html",
+      "title": "Chapter Eight: The Eastward Road",
+      "book": "I",
+      "words": 2584,
+      "readingMinutes": 12
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-09.html",
+      "title": "Chapter Nine: The Roads of the Wind",
+      "book": "I",
+      "words": 2461,
+      "readingMinutes": 11
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-10.html",
+      "title": "Chapter Ten: The Long Quiet",
+      "book": "I",
+      "words": 1932,
+      "readingMinutes": 9
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-11.html",
+      "title": "Chapter Eleven: The Mountain Within",
+      "book": "I",
+      "words": 3164,
+      "readingMinutes": 14
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-12.html",
+      "title": "Chapter Twelve: The Broken Bonds",
+      "book": "I",
+      "words": 2277,
+      "readingMinutes": 10
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-13.html",
+      "title": "Chapter Thirteen: Beneath the Mountain",
+      "book": "I",
+      "words": 2276,
+      "readingMinutes": 10
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-14.html",
+      "title": "Chapter Fourteen: The Heart of Fire",
+      "book": "I",
+      "words": 3363,
+      "readingMinutes": 15
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-15.html",
+      "title": "Chapter Fifteen: The Other Side of the Mountain",
+      "book": "I",
+      "words": 2747,
+      "readingMinutes": 12
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-16.html",
+      "title": "Chapter Sixteen: The Fourth Chair",
+      "book": "I",
+      "words": 2316,
+      "readingMinutes": 11
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-17.html",
+      "title": "Chapter Seventeen: The Water in the Garden",
+      "book": "I",
+      "words": 2493,
+      "readingMinutes": 11
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-18.html",
+      "title": "Chapter Eighteen: The Far Bank",
+      "book": "I",
+      "words": 2102,
+      "readingMinutes": 10
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-19.html",
+      "title": "Chapter Nineteen: The Shape of the Wind",
+      "book": "I",
+      "words": 2413,
+      "readingMinutes": 11
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-20.html",
+      "title": "Chapter Twenty: A Length of Rope",
+      "book": "I",
+      "words": 2830,
+      "readingMinutes": 13
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-21.html",
+      "title": "Chapter Twenty-One: The King's Peace",
+      "book": "II",
+      "words": 3349,
+      "readingMinutes": 15
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-22.html",
+      "title": "Chapter Twenty-Two: The Things We Know",
+      "book": "II",
+      "words": 4098,
+      "readingMinutes": 19
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-23.html",
+      "title": "Chapter Twenty-Three: The Three of the Nine",
+      "book": "II",
+      "words": 3518,
+      "readingMinutes": 16
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-24.html",
+      "title": "Chapter Twenty-Four: The Road through the Trees",
+      "book": "II",
+      "words": 3190,
+      "readingMinutes": 15
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-25.html",
+      "title": "Chapter Twenty-Five: The Muster Roll",
+      "book": "II",
+      "words": 4222,
+      "readingMinutes": 19
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-26.html",
+      "title": "Chapter Twenty-Six: The Roads before Them",
+      "book": "II",
+      "words": 3309,
+      "readingMinutes": 15
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-27.html",
+      "title": "Chapter Twenty-Seven: A Long Way to Fly",
+      "book": "II",
+      "words": 2044,
+      "readingMinutes": 9
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-28.html",
+      "title": "Chapter Twenty-Eight: Above the Green Sea",
+      "book": "II",
+      "words": 4092,
+      "readingMinutes": 19
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-29.html",
+      "title": "Chapter Twenty-Nine: The Shores of Rhûn",
+      "book": "II",
+      "words": 4087,
+      "readingMinutes": 19
+    },
+    {
+      "file": "fiction/shadow-of-victory/chapter-30.html",
+      "title": "Chapter Thirty: The Old Service",
+      "book": "II",
+      "words": 3530,
+      "readingMinutes": 16
+    }
+  ],
+  "files": {
+    "css/fiction.css": "b5d9c4ec8efd1632df151afd2629ec02152bcb8edfcb9b08dcb978682a195ebc",
+    "fiction.html": "9f19210e7a50d2befff0b35844fa02f866fc949cbc3312f5b9492fcfc9e7e477",
+    "fiction/shadow-of-victory.html": "5349088550fa10884d874ad3cbd8086e76baa7cba04f07972de4409519012d46",
+    "fiction/shadow-of-victory/aiwe-3d/aiwe-model.js": "ab4f3395ddb89bfa9ca94600585eead534be6787b2ebe6e650bbeefa27d81cd5",
+    "fiction/shadow-of-victory/aiwe-3d/index.html": "1e0a95c1be71e859c2f878c1af7ed5923162104e7db36fd432d7825dd494079f",
+    "fiction/shadow-of-victory/aiwe-range.html": "b98cc2eddc2a380b9efa97de66e2eea6791424309607143408102d8210093dce",
+    "fiction/shadow-of-victory/aiwe-schematic.html": "5de0c0c76fe102636f6f58ceecc23e790f563ed77267c3e2be64c43aec709ade",
+    "fiction/shadow-of-victory/aiwe-specification.html": "64613e927415932768e8327f60c99b944faf69fa8977d1c1808fa571eb6d3fc1",
+    "fiction/shadow-of-victory/chapter-01.html": "80a175292333d47a7ca992db3aa115477876cf892497f473acdc64958b89d289",
+    "fiction/shadow-of-victory/chapter-02.html": "535eeb200985ca5f6dec3ff30ef5ab055e5e31f297c617c24c54c4b55eef5f1c",
+    "fiction/shadow-of-victory/chapter-03.html": "8d2f7cc534f03bf1d5659a3d8ff739392b7c95c93e33665a5e26902ba0bdd92a",
+    "fiction/shadow-of-victory/chapter-04.html": "5c993e4c1e54090d328589d52892d2b75c99939dadf331af44de569dcf442cf8",
+    "fiction/shadow-of-victory/chapter-05.html": "282cc5d60024502c9ad3fd4c9f9ae2019408b52a71b717f30629e6fea5b16701",
+    "fiction/shadow-of-victory/chapter-06.html": "4e30135ec9584cb6adefd343ed5b5cb2f2dd51d82108a55fd23dde20edf93ff5",
+    "fiction/shadow-of-victory/chapter-07.html": "c29377aded9f8f1a3f762773f8ac030402e6085195dfcbbf1c708b5e4b779410",
+    "fiction/shadow-of-victory/chapter-08.html": "a509711a410ae53d0d944fd3395612864e0f43a9cb61f46030b40d67782d2c2a",
+    "fiction/shadow-of-victory/chapter-09.html": "9c7ac0cac49a3bb9a14d1fb848a4d24abf703f3c1e5503029c03afef18bd26d6",
+    "fiction/shadow-of-victory/chapter-10.html": "06b43949c78795bbc3f4431be27ba635c206c9111f1c85722df6cf858a3176a9",
+    "fiction/shadow-of-victory/chapter-11.html": "32039143eacffec5ad6badea8f93c0fabeb4c3fc4a1560682da1bc0561b1ad03",
+    "fiction/shadow-of-victory/chapter-12.html": "3ed99303d1e297ad216ea3d94235dffe8b5574027c451daf56d5d606d9779d61",
+    "fiction/shadow-of-victory/chapter-13.html": "1c0d81eabd540d921ac061f7b9a95965c317d9d0a668db55057abcb3765ee8ac",
+    "fiction/shadow-of-victory/chapter-14.html": "cfb83cf34bfea866b8ef5ed7abe0a4ab87ff7b8880b616096c9c5f930ed82a02",
+    "fiction/shadow-of-victory/chapter-15.html": "1f814094b21346aa6921aa4c16865917fa15cb6222de7ad95e91ad54ff5e9556",
+    "fiction/shadow-of-victory/chapter-16.html": "0746c5cf3ad3c1a956678c88d0fe456423a3817290501ea7af2a7b5855bca76c",
+    "fiction/shadow-of-victory/chapter-17.html": "e78a857c124ef74ed5d1c397bc21d183c3575a954e72d80842664f049175c601",
+    "fiction/shadow-of-victory/chapter-18.html": "3c03c023bde57936b192bf9115fee3c321fdc2a62b1e2ec2befb0ec716e02fd7",
+    "fiction/shadow-of-victory/chapter-19.html": "dca8a0a44e72415b8dcabd531eb419a26c1093e23fc0ed3c39d775fb5f56f046",
+    "fiction/shadow-of-victory/chapter-20.html": "79d33f6ac1af9f6b0715413347f906fc872230b263cbaa7c17db3760963820ef",
+    "fiction/shadow-of-victory/chapter-21.html": "0d9165d5c5f3142c94b38d3fb78bd4b270f73f42826cac10f196e8f86213c0af",
+    "fiction/shadow-of-victory/chapter-22.html": "d7c4b9e465ecd0060a45543c43fdd62f55e5b0e1e044a877f485ef007d5a22c1",
+    "fiction/shadow-of-victory/chapter-23.html": "3a62aed4019801376ae73b4772d1832eaa4a15687cc383b0be356b1be6a12bf5",
+    "fiction/shadow-of-victory/chapter-24.html": "8879b89dd982cc6edd022bc2306295e129e1ef2385185f66defaad8026f34042",
+    "fiction/shadow-of-victory/chapter-25.html": "b7282fac280e65faaa05b176fa86ae22e144789f6f15d72a2c0f18aa4c4725bd",
+    "fiction/shadow-of-victory/chapter-26.html": "7f38b53b3b969cd2a8152cd7b7a5fb1eebf892160a6fb9b695fb09559cfc3855",
+    "fiction/shadow-of-victory/chapter-27.html": "db9e74122915bcd9f7bf28bb3b2ea10253f59859c245c9debac461085bf121ab",
+    "fiction/shadow-of-victory/chapter-28.html": "e6782dfa46747c88a51b862d2cfbeb29a42baf8655f81d919f98bb95556ed022",
+    "fiction/shadow-of-victory/chapter-29.html": "56d1de2f5444f41973798e35028d19b21d6b6f5a7bb7e00969c01360b30a299e",
+    "fiction/shadow-of-victory/chapter-30.html": "9a3bd17622d84a0a42b6390c29da76a31ebf787525d8afc170470cbdf570103a",
+    "fiction/shadow-of-victory/prologue.html": "43f741a9947cfdbf15ecf3deb25aa94bff188be5d4fa87f395bf9b7a89c131ec",
+    "fiction/shadow-of-victory/transport-map.html": "0d38125b352dc8fa96bb6814801f8f4a8e7d98b17af65bce8235df13d98b02f0",
+    "fiction/shadow-of-victory/transport-network.svg": "88f85d2b37f54ae61a700afb4fa6b23e1e24f70dcd4577bc42f2fa4f9af69b9f",
+    "sitemap.xml": "64c9290dc237e389a4c64828f4b289ee3e0bba5d466ec2d07ec736be957da7c9"
+  }
+}

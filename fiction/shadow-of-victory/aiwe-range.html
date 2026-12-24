@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aiwë — range and fuel economy | The Shadow of Victory - Florentin von Frankenberg</title>
+  <meta name="description" content="Aiwë — range and fuel economy — fictional worldbuilding companion.">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../../css/site.css" rel="stylesheet">
+  <link href="../../css/fiction.css" rel="stylesheet">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GH5WZ3FJB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0GH5WZ3FJB');
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Florentin von Frankenberg</h1>
+    <nav aria-label="Main navigation">
+      <a href="../../index.html">Home</a>
+      <a href="../../about.html">About</a>
+      <a href="../../projects.html">Projects</a>
+      <a href="../../photos.html">Photos</a>
+      <a href="../../fiction.html" aria-current="page">Fiction</a>
+    </nav>
+  </header>
+  <main class="container fiction"><p class="kicker"><a href="../shadow-of-victory.html">← The Shadow of Victory</a></p><h1>Aiwë — range and fuel economy</h1><p class="lede">A provisional fictional engineering study of Aiwë after the hull and envelope improvements, with the Book II crew and load. Contains details through Chapter 28; the estimates and their uncertainty are part of the worldbuilding, not a real-world flight guide.</p><p><a href="aiwe-specification.html">Engineering specification</a> · <a href="aiwe-schematic.html">Engineering drawings</a></p><article class="tech"><h2>Answer</h2>
+<ul><li><strong>Best speed for range: about 13–15 mph airspeed</strong> in still air, with the engine giving roughly a tenth to a sixth of its 24 hp (about 2½ to 3½ hp, engine near 700–800 rpm).</li><li><strong>Maximum range: about 630 miles</strong> (an estimate; see &quot;How sure are these numbers&quot; below, which puts a realistic range at about 400–630 miles) on the oil she carries out of Khazad-dûm, taking about 45–49 hours of running. At 15 mph it is about 620 miles in 41 hours, so almost nothing is lost by flying a little faster.</li><li><strong>Compared with ordinary cruise</strong> (20 mph): about 525 miles in 26 hours. Slowing to 15 mph gains about a fifth more distance and burns about 37% less oil per hour, which matches Hareth's &quot;about a third less&quot; in Chapter 28.</li><li><strong>Practical setting: 15 mph</strong>, the one Esteliel already chooses over Greenwood. It is within 2% of the true best, keeps better steerage in gusts and saves several hours.</li><li><strong>Keep about a tenth of the oil in reserve</strong>, which brings the usable best range to about 570 miles.</li></ul>
+<h2>How sure are these numbers</h2>
+<p>These are estimates, and the true figures could differ a good deal. Two things matter most, and both are uncertain for an engine nobody has built:</p>
+<ul><li><strong>The engine's fixed burn.</strong> Even with no useful work to do, the engine burns oil to overcome its own friction, to pump air and to keep its vaporiser hot. This analysis assumes about 2 litres an hour. An early, low-compression engine throttled to a tenth of its power may well burn more.</li><li><strong>The propellers.</strong> Fixed-pitch screws lose efficiency when turned slowly at low power, so less of the engine's work reaches the air.</li></ul>
+<p>Both push the best speed up and the range down. On the same 118 kg (148 L) of oil:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Fixed burn</th><th scope="col">Best airspeed</th><th scope="col">Best range</th><th scope="col">Hours</th><th scope="col">Ordinary cruise (20 mph)</th></tr></thead><tbody><tr><td>2 L/h (assumed)</td><td>13–13½ mph</td><td>about 630–645 mi</td><td>about 46–50</td><td>about 530 mi</td></tr><tr><td>3 L/h</td><td>15–16 mph</td><td>about 490–510 mi</td><td>about 31–33</td><td>about 460 mi</td></tr><tr><td>4 L/h</td><td>16½–18 mph</td><td>about 405–435 mi</td><td>about 24–25</td><td>about 390 mi</td></tr></tbody></table></div>
+<p>(Each row includes the low-power propeller loss; it changes the range by only a few per cent.)</p>
+<p><strong>A realistic range is roughly 400 to 630 miles, at a best airspeed of about 13 to 17 mph.</strong> The thirstier the engine at tickover, the less there is to gain by flying slowly: with a 4 L/h fixed burn, slowing from 20 mph to about 17 gains only about a tenth more distance. Whatever the engine, about 15 mph is a sound choice.</p>
+<h2>Why there is a best speed</h2>
+<p>Two things pull against each other:</p>
+<ol><li><strong>Drag grows with the square of speed, and power with the cube.</strong> Halving speed cuts the power needed to an eighth.</li><li><strong>The engine burns some oil just to keep running.</strong> Even at a tickover it burns about 1.6 kg (2 litres) an hour. Fly too slowly and you spend that idling oil over more hours for each mile.</li></ol>
+<p>Oil per mile is lowest where the engine's extra oil for propulsion equals half its idling oil. For Aiwë that comes at about 2.4 hp, which she needs at about 13 mph.</p>
+<h2>Working</h2>
+<p><strong>Engine oil use.</strong> Modelled as a straight line through the spec's two figures (the usual &quot;Willans line&quot; for piston engines): 4.2 kg/h at 5.6 kW (cruise) and 9.8 kg/h at 17.9 kW (full power). That gives</p>
+<p>oil (kg/h) = 1.65 + 0.455 × shaft power (kW)</p>
+<p><strong>Power needed.</strong> Drag coefficient 0.07 on volume to the two-thirds power, envelope 1,500 m³ (after Ketil), air density 1.18 kg/m³ (low over the Vales and Greenwood), propeller efficiency 0.62.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Airspeed</th><th scope="col">Power</th><th scope="col">Oil per hour</th><th scope="col">Oil per 100 miles</th><th scope="col">Hours on 118 kg</th><th scope="col">Range</th></tr></thead><tbody><tr><td>10 mph</td><td>1.0 hp</td><td>2.0 kg (2.5 L)</td><td>20.0 kg</td><td>59 h</td><td>590 mi</td></tr><tr><td>12 mph</td><td>1.8 hp</td><td>2.3 kg</td><td>18.9 kg</td><td>52 h</td><td>625 mi</td></tr><tr><td><strong>13 mph</strong></td><td><strong>2.3 hp</strong></td><td><strong>2.4 kg (3.0 L)</strong></td><td><strong>18.7 kg</strong></td><td><strong>49 h</strong></td><td><strong>630 mi</strong></td></tr><tr><td>14 mph</td><td>2.9 hp</td><td>2.6 kg</td><td>18.7 kg</td><td>45 h</td><td>630 mi</td></tr><tr><td><strong>15 mph</strong></td><td><strong>3.5 hp</strong></td><td><strong>2.9 kg (3.6 L)</strong></td><td><strong>19.0 kg</strong></td><td><strong>41 h</strong></td><td><strong>620 mi</strong></td></tr><tr><td>18 mph</td><td>6.1 hp</td><td>3.7 kg</td><td>20.7 kg</td><td>32 h</td><td>570 mi</td></tr><tr><td>20 mph (cruise)</td><td>8.4 hp</td><td>4.5 kg (5.6 L)</td><td>22.4 kg</td><td>26 h</td><td>525 mi</td></tr><tr><td>25 mph</td><td>16 hp</td><td>7.2 kg</td><td>28.8 kg</td><td>16 h</td><td>410 mi</td></tr><tr><td>28 mph</td><td>23 hp</td><td>9.4 kg</td><td>33.7 kg</td><td>12½ h</td><td>350 mi</td></tr></tbody></table></div>
+<p><strong>Weight as oil burns.</strong> The crew take in river water as ballast to replace burned oil. So her weight, trim and drag stay the same all the way, and no lift is spent flying her nose-down. The range above assumes that. If instead they let her grow light and held her down with the steering planes, the extra drag would cost a few per cent of range late in the leg.</p>
+<h2>The load leaving Khazad-dûm (Chapter 26)</h2>
+<p>Four aboard: Esteliel, Hareth, Urzag and Aearon. Frosti stays behind.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col"></th><th scope="col">kg</th></tr></thead><tbody><tr><td>Gross lift after Ketil (spec)</td><td>1,476</td></tr><tr><td>Empty weight after Ketil (spec)</td><td>758</td></tr><tr><td>Aearon's hull work: assumed 35 kg lighter</td><td>−35</td></tr><tr><td><strong>Disposable load</strong></td><td><strong>753</strong></td></tr><tr><td>Esteliel 65, Hareth 65, Urzag 165, Aearon 72</td><td>367</td></tr><tr><td>Clothes</td><td>16</td></tr><tr><td>Arms: rifle and rounds, two swords, Urzag's new sword and gear, bow, Aearon's mail</td><td>32</td></tr><tr><td>Tools and spares</td><td>40</td></tr><tr><td>Food and drinking water, about four days</td><td>37</td></tr><tr><td>Bedding, bags, charts, letters</td><td>23</td></tr><tr><td>Water ballast at departure</td><td>110</td></tr><tr><td>Free lift in hand</td><td>10</td></tr><tr><td><strong>Oil (about 148 litres, a dozen cans plus the tank)</strong></td><td><strong>118</strong></td></tr></tbody></table></div>
+<p>So with Frosti's 95 kg and his tools left behind, she carries about half again as much oil as the full load in the spec. That fits &quot;a very satisfactory quantity of oil&quot; (Ch 26), and Esteliel finding that two more cans would cost much of her water ballast (Ch 28). It also fits Chapter 28's &quot;rather more than fifty pounds&quot; of oil gone by midday, about five hours at the ordinary rate.</p>
+<p><strong>Range scales with oil.</strong> Every 10 kg of oil adds about 53 miles at the best speed.</p>
+<h2>With wind</h2>
+<p>The best airspeed rises with a headwind, roughly by the headwind's own strength. Range on the same 118 kg:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Headwind</th><th scope="col">Best airspeed</th><th scope="col">Range over the ground</th></tr></thead><tbody><tr><td>none</td><td>13 mph</td><td>630 mi</td></tr><tr><td>5 mph</td><td>16–17 mph</td><td>420 mi</td></tr><tr><td>10 mph</td><td>20–21 mph</td><td>265 mi</td></tr><tr><td>15 mph</td><td>26 mph</td><td>165 mi</td></tr></tbody></table></div>
+<p>With a tailwind she should slow down further and let the wind carry her. A 10 mph tailwind at 13 mph airspeed gives about 1,100 miles over the ground on the same oil.</p>
+<h2>Assumptions and limits</h2>
+<ul><li><strong>Aearon's work:</strong> taken as 35 kg off the hull, with no change in drag. The manuscript fixes no numbers. If he made her lighter still, the saving goes into oil; if the wider hull adds a little drag, the best speed barely moves and the range falls by a few per cent.</li><li><strong>Idle consumption</strong> (1.6 kg/h) decides where the best speed falls. A more frugal tickover moves it lower and the range higher; a thirstier one moves it toward 15–16 mph.</li><li><strong>Propeller efficiency</strong> really falls at low power with fixed-pitch screws. That would nudge the true best toward 14–15 mph, which is another reason 15 mph is the sensible choice.</li><li><strong>Hours aloft:</strong> the best-range figures mean two days of running. In practice that means several legs, with nights moored and landings for oil, as the chapters already show.</li><li><strong>Below about 12 mph</strong> she steers sluggishly and any breeze dominates. Esteliel would not fly that slowly except with a following wind.</li></ul></article><p class="status mt-4">Unofficial, noncommercial fan fiction based on J.R.R. Tolkien’s <em>The Lord of the Rings</em>. Not affiliated with or endorsed by the Tolkien Estate or any rights holder.</p></main>
+</body>
+</html>
