@@ -14,5 +14,5 @@ Last updated: 2026-12-29
 - Keep content current and preserve Florentin's wording unless a text change is explicitly requested.
 - On each publication, check the GitHub Pages deployment, main navigation, affected media, and mobile layout.
 - For fiction updates, follow [the publishing guide](tools/README.md); never publish private manuscript notes or draft material.
-- Update [LOGBOOK.md](LOGBOOK.md) with each meaningful change and this file when the site's state or outstanding work changes.
+- Update [LOGBOOK.md](LOGBOOK.md) selectively with durable decisions, lessons or meaningful verification gaps; update this snapshot only when current state or outstanding work changes. See [AGENTS.md](AGENTS.md).
 - No additional feature work is currently requested.

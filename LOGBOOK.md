@@ -1,6 +1,6 @@
 # Website logbook
 
-Append dated entries for meaningful changes. Record what changed, why, verification, and any follow-up. Keep this public-repository log free of personal, private, or unpublished material.
+Append dated entries for consequential decisions, rationale, discoveries, failed approaches, and important verification limitations that Git history alone would not preserve. Routine edits do not need an entry; see `AGENTS.md`. Keep this public-repository log free of personal, private, or unpublished material.
 
 ## 2026-12-29 — Site design refresh
 
