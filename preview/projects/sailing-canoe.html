@@ -21,6 +21,9 @@
     .canoe-stats div { border:1px solid #dce4e9; border-radius:6px; padding:12px; background:#f9fbfd; }
     .canoe-stats strong { display:block; color:#0077b5; font-size:1.3rem; }
     .canoe-stats span { font-size:.88rem; color:#555; }
+    .canoe-video { margin:24px 0 36px; }
+    .canoe-video iframe { display:block; width:100%; height:auto; aspect-ratio:16/9; border:0; border-radius:6px; background:#18221f; }
+    .canoe-video .caption { margin-top:10px; }
     .canoe-lessons li { margin:0 0 8px; }
     @media(max-width:600px) { .canoe-hero { grid-template-columns:1fr; gap:14px; } .canoe-grid { gap:12px; } .canoe-stats { gap:6px; } .canoe-stats div { padding:8px; } .canoe-stats strong { font-size:1.12rem; } }
     @media(max-width:380px) { .canoe-grid { grid-template-columns:1fr; } }
@@ -61,6 +64,12 @@
         </div>
       </div>
     </div>
+
+    <section class="canoe-video" aria-labelledby="canoe-video-heading">
+      <h2 id="canoe-video-heading">The sailing canoe adventure</h2>
+      <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/URGYSwT1FME" title="Sailing canoe adventure on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <p class="caption"><a href="https://youtu.be/URGYSwT1FME" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+    </section>
 
     <h2>Starting with what I had</h2>
     <p>Rather than build a boat from scratch, I started with an existing canoe, the red sails from a Mirror dinghy, a mast, paddles, a trolling motor and wooden outrigger components. The challenge was making those parts work as a single craft. The narrow main hull was efficient for paddling, but a sail adds a considerable heeling moment and a sideways force that the canoe alone isn't designed to resist.</p>
