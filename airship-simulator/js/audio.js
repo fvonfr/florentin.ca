@@ -54,6 +54,18 @@ export class SoundEngine {
     this.whistle = ctx.createBiquadFilter(); this.whistle.type = 'bandpass'; this.whistle.Q.value = 14; this.whistle.frequency.value = 1400;
     this.whistleGain = ctx.createGain(); this.whistleGain.gain.value = 0;
     src(pink).connect(this.whistle); this.whistle.connect(this.whistleGain); this.whistleGain.connect(this.master);
+    // recorded wind (a real field recording, looped with a crossfade). Once it has loaded
+    // it replaces the synthesised body, whoosh and air layers: its level and brightness
+    // follow the airspeed, and its own gusts give the variation.
+    this.recLP = ctx.createBiquadFilter(); this.recLP.type = 'lowpass'; this.recLP.Q.value = 0.4; this.recLP.frequency.value = 400;
+    this.recGain = ctx.createGain(); this.recGain.gain.value = 0;
+    this.recLP.connect(this.recGain); this.recGain.connect(this.master);
+    this.rec = null;
+    fetch('sounds/wind-loop.mp3').then((r) => r.arrayBuffer()).then((a) => ctx.decodeAudioData(a)).then((b) => {
+      const s = ctx.createBufferSource(); s.buffer = b; s.loop = true;
+      s.connect(this.recLP); s.start(0, Math.random() * 30);
+      this.rec = s;
+    }).catch(() => { /* keep the synthesised wind */ });
     // slow random gust envelopes (Ornstein-Uhlenbeck style), updated each frame
     this.gustA = 0; this.gustB = 0; this.gustP = 0;
 
@@ -123,11 +135,20 @@ export class SoundEngine {
     this.gustP = Math.max(-1.5, Math.min(1.5, ou(this.gustP, 5, 0.6)));
     const swell = Math.max(0.25, 1 + 0.45 * this.gustA + 0.25 * this.gustB + 0.6 * gust * this.gustA);
     const level = (0.004 + 0.11 * Math.pow(wv, 1.6)) * near;
+    if (this.rec) {
+      // real recording: quiet and dull when slow, loud and bright when fast
+      const k = Math.min(1, rel * 3.6 / 40);
+      this.recGain.gain.setTargetAtTime((0.04 + 0.75 * Math.pow(k, 1.7)) * (1 + 0.4 * gust) * near, t, 0.35);
+      this.recLP.frequency.setTargetAtTime(320 + 7000 * Math.pow(k, 1.6), t, 0.35);
+      this.rec.playbackRate.setTargetAtTime(0.9 + 0.2 * k, t, 0.6);
+      this.windGain.gain.setTargetAtTime(0, t, 0.3); this.whooshGain.gain.setTargetAtTime(0, t, 0.3); this.airGain.gain.setTargetAtTime(0, t, 0.3);
+    } else {
     this.windGain.gain.setTargetAtTime(level * (0.7 + 0.3 * swell), t, 0.4);
     this.windBody.frequency.setTargetAtTime(260 + 520 * wv + 120 * this.gustB, t, 0.6);
     this.whooshGain.gain.setTargetAtTime(level * 0.9 * swell * swell * 0.6, t, 0.5);
     this.windBand.frequency.setTargetAtTime(Math.max(150, 240 + 420 * wv + 160 * this.gustP + 120 * this.gustA), t, 0.7);
     this.airGain.gain.setTargetAtTime(level * 0.08 * Math.max(0, swell - 0.6), t, 0.5);
+    }
     this.buffetGain.gain.setTargetAtTime((0.03 * wv + 0.09 * gust * wv) * near * Math.max(0.3, swell), t, 0.25);
     this.whistleGain.gain.setTargetAtTime(Math.max(0, wv - 0.75) * 0.02 * near, t, 0.3);
     this.whistle.frequency.setTargetAtTime(1100 + 900 * wv, t, 0.3);

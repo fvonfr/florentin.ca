@@ -340,6 +340,7 @@ async function boot() {
 
   // handle for testing from the browser console
   window.__sim = {
+    sound,
     music,
     ship, settings, world, cam, terrain,
     view: (v) => { view = v; cam.smoothPos = null; },
