@@ -12,7 +12,7 @@ Append dated entries for consequential decisions, rationale, discoveries, failed
 
 ## 2026-12-29 — Airship Simulator page and hosted simulator
 
-- Added `projects/airship-simulator.html` with four of Florentin's screenshots (web copies in `assets/airship-simulator/`, cropped to remove app overlays) and a card on the Projects page. The home page "Latest projects" grid was left unchanged.
+- Added `projects/airship-simulator.html` with five of Florentin's screenshots (web copies in `assets/airship-simulator/`, cropped to remove app overlays) and a card on the Projects page. The home page "Latest projects" grid was left unchanged.
 - Hosted a copy of the simulator (round 2, Lauterbrunnen, about 30 MB) at `/airship-simulator/`. Its source of truth is `simulator/` on the `claude/lauterbrunnen-round2` branch of the private airship-studies repository; this folder is a deployable copy and is not edited here.
 - The simulator's `vendor/` folder is renamed `lib/` here, because GitHub Pages' Jekyll build excludes folders named `vendor` by default. Import paths in `airship-simulator/js/` were rewritten to match.
 - Third-party data and assets are credited on the project page and in `airship-simulator/data/lauterbrunnen/README.md`: swisstopo terrain and aerial photos, EU-DEM, OpenStreetMap (ODbL), Poly Haven (CC0), EZ-Tree (MIT), three.js (MIT).
