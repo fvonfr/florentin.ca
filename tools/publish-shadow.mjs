@@ -100,6 +100,7 @@ function generateShadow(source,site,date,sourceCommit) {
  function companionPage(title,content){
   return template.replace(/<title>[\s\S]*?<\/title>/,`<title>${esc(title)} | The Shadow of Victory - Florentin von Frankenberg</title>`)
    .replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${esc(title)} — fictional worldbuilding companion.">`)
+   .replace(/<body class="site reader">/,'<body class="site detail">')
    .replace(/<main class="container fiction">[\s\S]*?<\/main>/,()=>`<main class="container fiction"><p class="kicker"><a href="../shadow-of-victory.html">← The Shadow of Victory</a></p><h1>${esc(title)}</h1>${content}<p class="status mt-4">Unofficial, noncommercial fan fiction based on J.R.R. Tolkien’s <em>The Lord of the Rings</em>. Not affiliated with or endorsed by the Tolkien Estate or any rights holder.</p></main>`);
  }
  const spec=source["worldbuilding/aiwe-spec.md"];if(!spec.includes("## Reconciling with the manuscript"))throw Error("Review new specification format manually");
@@ -136,6 +137,10 @@ function generateShadow(source,site,date,sourceCommit) {
  const publicHTML=Object.keys(output).filter(p=>p.startsWith("fiction/shadow-of-victory")&&p.endsWith(".html"));
  sm=sm.replace("</urlset>",publicHTML.map(p=>`  <url>\n    <loc>https://florentin.ca/${p}</loc>\n    <lastmod>${date}</lastmod>\n    <priority>0.64</priority>\n  </url>`).join("\n")+"\n</urlset>");
  output["sitemap.xml"]=sm;
+ // Each generated page inherits the site chrome from the reader template; set its own canonical URL.
+ for(const [p,html] of Object.entries(output)){
+  if(p.endsWith(".html")) output[p]=html.replace(/<link rel="canonical" href="[^"]*">/,`<link rel="canonical" href="https://florentin.ca/${p}">`);
+ }
  const manifest={
   schemaVersion:1, title:"The Shadow of Victory", sourceCommit, releasedOn:date,
   chapterCount:count, includesPrologue:true, totalWords:total,

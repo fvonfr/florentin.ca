@@ -8,13 +8,15 @@
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GH5WZ3FJB"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GH5WZ3FJB"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-0GH5WZ3FJB');
     </script>
+    
+    
 
     <style>
         /* Base Styles */
@@ -152,46 +154,45 @@
         }
         
     </style>
+<link rel="canonical" href="https://florentin.ca/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/design.css">
 </head>
-<body>
-
-    <!-- Header with Navigation -->
-    <header>
-        <h1>Florentin von Frankenberg</h1>
-        <nav>
-            <a href="about.html">About</a>
-            <a href="projects.html">Projects</a>
-            <a href="photos.html">Photos</a>
-      <a href="fiction.html">Fiction</a>
+<body class="site home">
+<!-- Header with Navigation -->
+    <header class="site-header"><a class="brand" href="/index.html">Florentin von Frankenberg</a>
+        <nav aria-label="Main navigation">
+            <a href="/about.html">About</a>
+            <a href="/projects.html">Projects</a>
+            <a href="/photos.html">Photos</a>
+      <a href="/fiction.html">Fiction</a>
         </nav>
     </header>
 
-    <!-- Intro Section with Photo, Description, and LinkedIn Button -->
-    <div class="intro">
-        <img src="photos/profile.jpg" alt="Florentin's photo">
-        <p>Product manager and engineer working on robots that see, decide and move. After hours I build things with AI: a browser game you play by drawing runes, an app that turns a photo into a song, and agents that plan and act on their own. This is where I share them, along with time on the water and in the woods.</p>
-        <!-- LinkedIn Button with Unified Styling -->
-        <a href="https://www.linkedin.com/in/florentin-von-frankenberg/" target="_blank">Connect with me on LinkedIn</a>
-    </div>
+    <main class="home-main">
+    <section class="intro"><div class="intro-copy"><h1>Product manager and engineer working on robots that see, decide and move.</h1><p>After hours I build things with AI: a browser game you play by drawing runes, an app that turns a photo into a song, and agents that plan and act on their own. This is where I share them, along with time on the water and in the woods.</p><a href="https://www.linkedin.com/in/florentin-von-frankenberg/" target="_blank">Connect with me on LinkedIn</a></div><figure><img src="/photos/sailboat-profile.jpg" alt="Florentin in his sailboat" width="1024" height="768" fetchpriority="high"></figure></section>
 
 
     <!-- Newest projects -->
     <div class="latest">
-        <h2>Latest projects</h2>
+        <div class="latest-heading"><h2>Latest projects</h2></div>
         <div class="latest-grid">
-            <a href="projects/follow-the-blue.html"><img src="photos/projects/follow-the-blue-forest.jpg" alt="A blue-robed mage standing in a night forest lit by blue wisps" loading="lazy"><span>Follow the Blue</span></a>
-            <a href="projects/themesong.html"><img src="photos/projects/hyacinth-tile.jpg" alt="The Hyacinth logo, a blue hyacinth flower" loading="lazy"><span>Hyacinth</span></a>
-            <a href="projects/cloudspire.html"><img src="photos/projects/cloudspire-render.jpg" alt="A rendered 3D model of a tall pale tower with spires" loading="lazy"><span>Cloudspire</span></a>
+            <a href="/projects/follow-the-blue.html"><img src="/assets/follow-the-blue-lightning.webp" alt="A blue-robed mage casting Grand Lightning beside a river and wooden bridge" loading="lazy"><span>Follow the Blue</span></a>
+            <a href="/projects/themesong.html"><img src="/photos/projects/hyacinth-tile.jpg" alt="The Hyacinth logo, a blue hyacinth flower" loading="lazy"><span>Hyacinth</span></a>
+            <a href="/projects/cloudspire.html"><img src="/photos/projects/cloudspire-render.jpg" alt="A rendered 3D model of a tall pale tower with spires" loading="lazy"><span>Cloudspire</span></a>
         </div>
     </div>
 
     <!-- Links to Other Sections -->
     <div class="sections">
-        <a href="about.html">Learn More About Me</a>
-        <a href="projects.html">Explore My Projects</a>
-        <a href="photos.html">View My Photos</a>
-        <a href="fiction.html">Read My Fiction</a>
+        <a href="/about.html">Learn More About Me</a>
+        <a href="/projects.html">Explore My Projects</a>
+        <a href="/photos.html">View My Photos</a>
+        <a href="/fiction.html">Read My Fiction</a>
     </div>
 
+</main>
 </body>
 </html>

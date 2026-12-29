@@ -7,7 +7,7 @@
   <meta name="description" content="A browser game where you cast spells by drawing runes.">
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../css/site.css" rel="stylesheet">
+  <link href="/css/site.css" rel="stylesheet">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GH5WZ3FJB"></script>
@@ -17,17 +17,35 @@
     gtag('js', new Date());
     gtag('config', 'G-0GH5WZ3FJB');
   </script>
+  
+  
+<link rel="canonical" href="https://florentin.ca/projects/follow-the-blue.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/design.css">
+<style>
+  .game-art-gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; gap: 1.5rem; margin: 1.6rem 0 2.5rem; }
+  .game-art-gallery figure { margin: 0; min-width: 0; grid-column: span 2; }
+  .game-art-gallery figure:nth-child(-n+3) { grid-column: span 3; }
+  .game-art-gallery figure:first-child { grid-row: span 2; }
+  .game-art-gallery a { display: block; }
+  .game-art-gallery img { display: block; width: 100%; height: auto; border-radius: 3px; }
+  .game-art-gallery figcaption { margin-top: .55rem; text-align: left; }
+  @media (max-width: 760px) {
+    .game-art-gallery { grid-template-columns: minmax(0, 1fr); }
+    .game-art-gallery figure:nth-child(n) { grid-column: auto; grid-row: auto; }
+  }
+</style>
 </head>
-<body>
-
-  <header>
-    <h1>Florentin von Frankenberg</h1>
-    <nav>
-      <a href="../index.html">Home</a>
-      <a href="../about.html">About</a>
-      <a href="../projects.html">Projects</a>
-      <a href="../photos.html">Photos</a>
-      <a href="../fiction.html">Fiction</a>
+<body class="site detail">
+<header class="site-header"><a class="brand" href="/index.html">Florentin von Frankenberg</a>
+    <nav aria-label="Main navigation">
+      <a href="/index.html">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/projects.html" aria-current="page">Projects</a>
+      <a href="/photos.html">Photos</a>
+      <a href="/fiction.html">Fiction</a>
     </nav>
   </header>
 
@@ -35,8 +53,8 @@
     <h1>Follow the Blue</h1>
     <p class="lede">A browser game where you cast spells by drawing runes. It begins on a night walk, following blue wisps through the woods to a hidden library where your training starts.</p>
 
-    <img src="../photos/projects/follow-the-blue-forest.jpg" alt="Top-down view of a blue-robed mage in a night forest, with glowing blue wisps among the trees" class="inline-image">
-    <p class="caption">Night woods, with the blue wisps to follow.</p>
+    <img src="/assets/follow-the-blue-lightning.webp" alt="A blue-robed mage casting Grand Lightning beside a river and wooden bridge" class="inline-image" width="1501" height="943">
+    <p class="caption">Grand Lightning beside the river.</p>
 
     <div class="cta-box">
       <p class="mb-3">It runs in your browser on a computer or a phone. Nothing to install.</p>
@@ -53,19 +71,49 @@
       <li>Two people can play together, in a duel or exploring side by side.</li>
     </ul>
 
+    <section aria-labelledby="artwork-heading">
+      <h2 id="artwork-heading">Artwork</h2>
+      <div class="game-art-gallery">
+        <figure>
+          <a href="/assets/follow-the-blue/misty-forest-path.webp" target="_blank" rel="noopener"><img src="/assets/follow-the-blue/misty-forest-path.webp" width="1149" height="1369" alt="A misty woodland path" loading="lazy" decoding="async"></a>
+          <figcaption class="caption">The forest path</figcaption>
+        </figure>
+        <figure>
+          <a href="/assets/follow-the-blue/stranger-cutscene.webp" target="_blank" rel="noopener"><img src="/assets/follow-the-blue/stranger-cutscene.webp" width="1672" height="941" alt="A painted scene of the stranger beside his fire" loading="lazy" decoding="async"></a>
+          <figcaption class="caption">The stranger by the fire</figcaption>
+        </figure>
+        <figure>
+          <a href="/assets/follow-the-blue/scriptorium-cutscene.webp" target="_blank" rel="noopener"><img src="/assets/follow-the-blue/scriptorium-cutscene.webp" width="1672" height="941" alt="A story painting of the Scriptorium" loading="lazy" decoding="async"></a>
+          <figcaption class="caption">The Scriptorium</figcaption>
+        </figure>
+        <figure>
+          <a href="/assets/follow-the-blue/warden-cutscene.webp" target="_blank" rel="noopener"><img src="/assets/follow-the-blue/warden-cutscene.webp" width="1672" height="941" alt="A story painting of the Warden" loading="lazy" decoding="async"></a>
+          <figcaption class="caption">The Warden</figcaption>
+        </figure>
+        <figure>
+          <a href="/assets/follow-the-blue/tent-cutscene.webp" target="_blank" rel="noopener"><img src="/assets/follow-the-blue/tent-cutscene.webp" width="1672" height="941" alt="A story painting of the pavilion" loading="lazy" decoding="async"></a>
+          <figcaption class="caption">The pavilion</figcaption>
+        </figure>
+        <figure>
+          <a href="/assets/follow-the-blue/first-oak-cutscene.webp" target="_blank" rel="noopener"><img src="/assets/follow-the-blue/first-oak-cutscene.webp" width="1672" height="941" alt="A story painting of the First Oak" loading="lazy" decoding="async"></a>
+          <figcaption class="caption">The First Oak</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <h2>How it’s built</h2>
     <p>Plain Canvas 2D and WebAudio in the browser, with no game engine and no build step. The rune reading, spell effects and sound are all written from scratch. I built it with Claude Code as my pair programmer, one version at a time; this is version nine.</p>
 
     <h2>The theme song</h2>
-    <p>The game has its own title song, made with my <a href="themesong.html">Hyacinth</a> app.</p>
+    <p>The game has its own title song, made with my <a href="/projects/themesong.html">Hyacinth</a> app.</p>
     <audio controls preload="none" style="width:100%">
-      <source src="../photos/themesong/follow-the-blue.mp3" type="audio/mpeg">
+      <source src="/photos/themesong/follow-the-blue.mp3" type="audio/mpeg">
     </audio>
 
     <h2>Credits</h2>
     <p class="note">The spell particles and sound effects are free CC0 assets, credited with thanks: Kenney (kenney.nl) and creators on OpenGameArt, including LEGIT Audio, EZduzziteh, rubberduck, AntumDeluge, artisticdude and WuxiaScrub. The music and story paintings are my own.</p>
 
-    <p><a href="../projects.html" class="btn btn-primary mt-4">← Back to Projects</a></p>
+    <p><a href="/projects.html" class="btn btn-primary mt-4">← Back to Projects</a></p>
   </div>
 </body>
 </html>
