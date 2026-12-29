@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airship simulator</title>
+<meta name="claude:search" content="A 3D flight simulator of a small single-seat solar and pedal powered hydrogen blimp, flown with the keyboard in the browser. You take off from a mooring mast in a farm field and fly over an invented valley with a river, a lake, forests and mountains, with sun, clouds, terrain-shaped wind and gusts, and synthesised prop and wind sound. Instruments show airspeed, height, static heaviness, gas superheat, ballonet and battery, solar and pedal power.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f3f6f8;--dim:#a9b6c2;--panel:rgba(12,20,28,.62);--line:rgba(255,255,255,.14);--acc:#ffb347;--ok:#6fd08c;--bad:#ff6b5b;--blue:#7cc4ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1118;color:var(--ink);font:14px/1.4 Inter,system-ui,sans-serif}
+canvas#view{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+#loading{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;background:linear-gradient(#3d6fa8 0%,#9cc3e6 55%,#e9c9a0 100%);z-index:20}
+#loading .card{width:min(560px,92vw);text-align:center;padding:28px}
+#loading h1{font-size:46px;line-height:1.05;margin:10px 0 8px;color:#0d2236}
+#loading p{margin:0 0 12px;color:#1d3a55;font-size:16px}
+#placePick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
+#placePick a{font:600 14px Inter,sans-serif;color:#0d2236;background:rgba(255,255,255,.45);border:1px solid rgba(13,34,54,.25);border-radius:999px;padding:7px 14px;cursor:pointer}
+#placePick a.on{background:#0d2236;color:#fff}
+#loading svg{width:min(420px,80vw);height:auto;filter:drop-shadow(0 18px 18px rgba(0,30,60,.25))}
+.progress{height:8px;background:rgba(13,34,54,.18);border-radius:8px;overflow:hidden;margin:14px auto 8px;max-width:360px}
+#loadBar{height:100%;width:0;background:#0d2236;transition:width .3s}
+#loadText{color:#1d3a55;min-height:20px}
+#start{margin-top:16px;font:700 18px Inter,sans-serif;padding:12px 44px;border-radius:30px;border:0;background:#0d2236;color:#fff;cursor:pointer;min-height:44px}
+#start:disabled{opacity:.45;cursor:default}
+#startAt{margin-top:12px;font:600 14px Inter,sans-serif;color:#0d2236}#startAt select{font:600 14px Inter,sans-serif;padding:6px 8px;border-radius:8px;border:1px solid rgba(13,34,54,.3);background:rgba(255,255,255,.7);color:#0d2236;max-width:80vw}
+#start:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:10px 14px;pointer-events:none;z-index:5}
+.top .pill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 12px;backdrop-filter:blur(6px);pointer-events:auto}
+#clock{font-weight:700;font-size:22px}
+#simInfo{color:var(--dim);font-size:12px}
+#compassWrap{text-align:center}
+#compass{width:360px;height:46px;max-width:44vw}
+#hdg{font-weight:700;font-size:18px;margin-top:-2px}
+#menuBtn{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px}
+body.clean .top,body.clean .dash,body.clean #mini,body.clean #touchUI,body.photo .top,body.photo .dash,body.photo #mini,body.photo #touchUI,body.photo #toasts{display:none!important}
+#photo{display:none;position:fixed;left:12px;bottom:12px;z-index:9;width:min(330px,92vw)}
+body.photo #photo{display:block}
+#photo .ph{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);font:13px Inter,sans-serif}
+#photo .set{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;margin:6px 0}
+#photo .btns{display:flex;gap:8px;margin-top:8px}
+#photo button{font:600 13px Inter,sans-serif;border-radius:10px;padding:8px 12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);cursor:pointer}
+#photo button.primary{background:#e9eef5;color:#0d2236}
+#toasts{position:fixed;top:90px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;z-index:6;pointer-events:none;width:min(640px,92vw)}
+.toast{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;backdrop-filter:blur(6px);transition:opacity 1s;text-align:center}
+.toast.warn{border-color:var(--acc)}.toast.bad{border-color:var(--bad);color:#ffd9d4}.toast.fade{opacity:0}
+#moored{position:fixed;top:132px;left:50%;transform:translateX(-50%);color:var(--acc);font-weight:600;background:var(--panel);border-radius:10px;padding:4px 12px;z-index:4}
+.dash{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:10px 14px;z-index:5;pointer-events:none}
+.dash.hide{display:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px;backdrop-filter:blur(6px)}
+.panel h2{margin:0 0 6px;font-size:12px;color:var(--dim);font-weight:600}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;line-height:1.35}
+.row span:first-child{color:var(--dim)}
+.big{font-size:24px;font-weight:700;line-height:1.05}
+.big small{font-size:13px;color:var(--dim);font-weight:600}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px}
+.bar{position:relative;height:7px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden;margin:3px 0 6px}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:7px}
+.fill.hot{background:var(--bad)}.fill.ok{background:var(--ok)}
+#heavyBar{position:absolute;top:0;bottom:0;background:var(--acc)}
+.mid{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:rgba(255,255,255,.5)}
+.warn{color:var(--acc)}
+.pos{color:var(--ok)}.neg{color:#ffc2b8}
+.flight{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:8px;align-items:stretch}
+.vwrap{position:relative;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.vbar{position:absolute;left:0;right:0}.vbar.up{background:var(--ok)}.vbar.down{background:var(--bad)}
+.vwrap::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,255,255,.6)}
+#windArrow{width:34px;height:34px;transition:transform .3s}
+.thr{display:flex;gap:6px;align-items:flex-end;height:64px}
+.tcol{width:16px;height:100%;border-radius:5px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.tbar{position:absolute;left:0;right:0;bottom:0;background:var(--blue)}.tbar.rev{background:var(--acc)}
+.ctl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:2px 8px;align-items:center;font-size:12px;color:var(--dim);margin-top:6px}
+.track{position:relative;height:6px;border-radius:6px;background:rgba(255,255,255,.12)}
+.track i{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--ink);transform:translateX(-50%);left:50%}
+.power{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.overlay{position:fixed;inset:0;display:none;place-items:center;background:rgba(5,10,16,.55);z-index:10;padding:16px}
+.overlay.show{display:grid}
+.sheet{background:#101a24;border:1px solid var(--line);border-radius:16px;padding:20px 22px;width:min(760px,96vw);max-height:92vh;overflow:auto}
+.sheet h2{margin:0 0 12px;font-size:26px;line-height:1.1}
+#helpList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px}
+#helpList h3{font-size:13px;color:var(--acc);margin:10px 0 4px}
+#helpList p{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;margin:3px 0;font-size:13px}
+kbd{font:600 12px Inter,sans-serif;background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:6px;padding:2px 6px;white-space:nowrap;justify-self:start}
+#help{pointer-events:none}#help .sheet{pointer-events:auto}
+.set{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:10px;align-items:center;margin:10px 0}
+.set label{color:var(--dim)}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+select{font:16px Inter,sans-serif;background:#1b2834;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:40px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btns button{font:600 15px Inter,sans-serif;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#1b2834;color:var(--ink);cursor:pointer;min-height:44px}
+.btns button.primary{background:var(--acc);color:#1b1205;border-color:var(--acc)}
+.note{color:var(--dim);font-size:12px;margin-top:12px}
+
+@media(max-height:520px){#loading svg{width:180px}#loading h1{font-size:28px;margin:4px 0}#loading p{font-size:14px;margin-bottom:6px}#loading .card{padding:10px}#start{margin-top:8px}}
+/* ---------- touch layout (phones, tablets) ---------- */
+#touchUI,#mini,#rotate,#trimDrawer{display:none}
+.touch #touchUI{display:block}
+.touch #mini{display:flex}
+.touch .dash{display:none}
+.touch .dash.showTouch{display:grid;top:4px;bottom:auto;grid-template-columns:repeat(3,minmax(0,1fr));max-height:none;overflow:visible;transform:scale(.62);transform-origin:top center;left:1%;right:1%;pointer-events:none;z-index:7}
+.touch.gauges #mini,.touch.gauges .top{visibility:hidden}
+.touch #moored{top:50px;font-size:13px}
+.touch .top{padding:6px 8px}
+.touch .top .pill{padding:3px 8px;border-radius:10px}
+.touch #clock{font-size:15px}.touch #simInfo{display:none}
+.touch #compassWrap{display:none}
+.touch #menuBtn{padding:6px 10px;min-height:36px;font-size:13px}
+.touch #toasts{top:84px}
+.touch .toast{font-size:13px;padding:5px 10px}
+#mini{position:fixed;top:6px;left:50%;transform:translateX(-50%);gap:6px;z-index:5;pointer-events:none}
+#mini div{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:2px 7px;text-align:center;min-width:52px;white-space:nowrap}
+#mini b{display:block;font-size:15px;line-height:1.15}#mini span{font-size:10px;color:var(--dim)}
+#touchUI{position:fixed;inset:0;z-index:6;pointer-events:none;user-select:none;-webkit-user-select:none}
+#touchUI *{touch-action:none}
+.tb{pointer-events:auto;font:600 13px Inter,sans-serif;color:var(--ink);background:rgba(12,20,28,.62);border:1px solid var(--line);border-radius:12px;min-width:56px;min-height:44px;padding:4px 8px;display:grid;place-items:center;backdrop-filter:blur(4px)}
+.tb.on{background:var(--acc);color:#1b1205;border-color:var(--acc)}
+.tb.warnb{border-color:rgba(255,107,91,.7)}
+.tleft{position:absolute;left:10px;bottom:10px;display:flex;gap:10px;align-items:flex-end}
+.tright{position:absolute;right:10px;bottom:10px;display:flex;gap:10px;align-items:flex-end}
+.slider{pointer-events:auto;position:relative;width:60px;height:min(46vh,210px);border-radius:16px;background:rgba(12,20,28,.62);border:1px solid var(--line)}
+.slider .rail{position:absolute;left:50%;top:18px;bottom:18px;width:6px;transform:translateX(-50%);border-radius:6px;background:rgba(255,255,255,.15)}
+.slider .zero{position:absolute;left:8px;right:8px;top:50%;height:2px;background:rgba(255,255,255,.55)}
+.slider .sfill{position:absolute;left:50%;width:6px;transform:translateX(-50%);border-radius:6px;background:var(--blue)}
+.slider .sfill.neg{background:var(--acc)}
+.slider .thumb{position:absolute;left:6px;right:6px;height:36px;border-radius:10px;background:#e9eef2;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.slider.on .thumb{background:var(--acc)}
+.slider .lab{position:absolute;top:-36px;left:0;right:0;text-align:center;font-size:11px;color:var(--ink);text-shadow:0 1px 3px #000}
+.slider .val{position:absolute;top:-19px;left:0;right:0;text-align:center;font-size:12px;font-weight:700;color:var(--ink);text-shadow:0 1px 3px #000}
+.tcolb{display:flex;flex-direction:column;gap:8px}
+.yaw{display:flex;gap:8px}
+#stick{pointer-events:auto;position:relative;width:min(40vh,150px);height:min(40vh,150px);border-radius:50%;background:rgba(12,20,28,.5);border:2px solid rgba(255,255,255,.28)}
+#stick::before,#stick::after{content:"";position:absolute;background:rgba(255,255,255,.18)}
+#stick::before{left:50%;top:10%;bottom:10%;width:2px}#stick::after{top:50%;left:10%;right:10%;height:2px}
+#stick .knob{position:absolute;left:50%;top:50%;width:38%;height:38%;margin:-19% 0 0 -19%;border-radius:50%;background:#e9eef2;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.tbtns{display:grid;grid-template-columns:repeat(3,minmax(58px,auto));gap:7px}
+.tbtns .tb{min-height:42px;font-size:12px}
+.ttop{position:absolute;left:10px;top:52px;display:flex;flex-direction:column;gap:6px}
+#trimDrawer{position:absolute;left:50%;transform:translateX(-50%);top:48px;z-index:8;pointer-events:auto;background:rgba(12,20,28,.82);border:1px solid var(--line);border-radius:14px;padding:8px;gap:6px;grid-template-columns:auto auto auto;align-items:center;font-size:12px}
+#trimDrawer.show{display:grid}
+#trimDrawer .tb{min-height:40px;min-width:50px}
+#rotate{position:fixed;inset:0;z-index:30;background:rgba(5,10,16,.92);place-items:center;text-align:center;padding:24px}
+#rotate p{font-size:18px;margin:0 0 16px}
+.touch #help .sheet{padding:12px 14px}.touch #help h2{font-size:20px;margin-bottom:4px}.touch #helpList{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px}.touch #helpList p{grid-template-columns:110px minmax(0,1fr);font-size:12px;margin:2px 0}.touch #helpList h3{margin:6px 0 2px}.touch .note{font-size:11.5px}
+@media (orientation:portrait){.touch:not(.portraitOk) #rotate{display:grid}}
+
+@media(max-width:900px){.dash{grid-template-columns:minmax(0,1fr);max-height:46vh;overflow:auto}#helpList{grid-template-columns:minmax(0,1fr)}.set{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.set output{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="loading">
+  <div class="card">
+    <svg viewBox="0 0 420 170" aria-hidden="true">
+      <ellipse cx="200" cy="70" rx="160" ry="46" fill="#f4f6f7"/>
+      <path d="M48 70a160 46 0 0 0 320 0" fill="#dfe5e9"/>
+      <rect x="90" y="40" width="40" height="11" rx="2" fill="#1d3557" transform="rotate(-3 110 45)"/>
+      <rect x="138" y="34" width="40" height="11" rx="2" fill="#1d3557"/>
+      <rect x="186" y="33" width="40" height="11" rx="2" fill="#1d3557"/>
+      <path d="M58 70 L18 30 L44 30 L72 62Z M58 70 L18 110 L44 110 L72 78Z" fill="#e76f24"/>
+      <path d="M180 116 L240 116 L232 134 L188 134Z" fill="#c9d1d8"/>
+      <line x1="170" y1="113" x2="190" y2="134" stroke="#55606a" stroke-width="2"/>
+      <line x1="250" y1="113" x2="230" y2="134" stroke="#55606a" stroke-width="2"/>
+      <circle cx="160" cy="136" r="15" fill="none" stroke="#0d2236" stroke-width="2" opacity=".5"/>
+      <circle cx="262" cy="136" r="15" fill="none" stroke="#0d2236" stroke-width="2" opacity=".5"/>
+      <circle cx="207" cy="126" r="5" fill="#e76f24"/>
+    </svg>
+    <h1>Airship simulator</h1>
+    <p>Single-seat solar hydrogen blimp, from the airship studies. Keyboard, touch or gamepad.</p>
+    <div id="placePick"><a data-p="alpine">Alpine river valley</a><a data-p="jungle">Jungle falls</a><a data-p="lauterbrunnen">Lauterbrunnen</a></div>
+    <div class="progress"><div id="loadBar"></div></div>
+    <div id="loadText">Starting</div>
+    <button id="start" disabled>Loading</button>
+    <div id="startAt" hidden><label for="startSpot">Start at</label> <select id="startSpot"></select></div>
+  </div>
+</div>
+
+<div class="top">
+  <div class="pill"><div id="clock">07:30</div><div id="simInfo"></div></div>
+  <div class="pill" id="compassWrap"><canvas id="compass" width="720" height="92"></canvas><div id="hdg">000°</div></div>
+  <button id="menuBtn">Menu (Esc)</button>
+</div>
+<div id="toasts"></div>
+<div id="moored">Moored to the mast. Press H to release.</div>
+
+<div class="dash">
+  <div class="panel">
+    <h2>Flight</h2>
+    <div class="flight">
+      <div>
+        <div class="big"><span id="ias">0</span> <small>km/h air</small></div>
+        <div class="row"><span>Ground speed</span><span><b id="gs">0</b> km/h</span></div>
+        <div class="row"><span>Above ground</span><span><b id="agl">0</b> m</span></div>
+        <div class="row"><span>Altitude</span><span><b id="alt">0</b> m</span></div>
+        <div class="row"><span>Climb</span><span><b id="vario">0</b> m/s</span></div>
+      </div>
+      <div class="vwrap"><div id="varioBar" class="vbar up"></div></div>
+      <div>
+        <div class="row"><span id="att">pitch 0° roll 0°</span></div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:6px">
+          <svg id="windArrow" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.3)"/><path d="M17 5 L23 18 L18.5 16.5 L18.5 29 L15.5 29 L15.5 16.5 L11 18Z" fill="#7cc4ff"/></svg>
+          <div style="font-size:12px;color:var(--dim)">Wind at the ship<br><span id="windTxt" style="color:var(--ink)"></span></div>
+        </div>
+        <div class="ctl">
+          <span>Elevator</span><div class="track"><i id="elev"></i></div>
+          <span>Rudder</span><div class="track"><i id="rud"></i></div>
+          <span>Trim</span><div class="track"><i id="trim"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Lift and gas</h2>
+    <div class="big" id="heavy">0 kg</div>
+    <div class="bar"><div id="heavyBar"></div><div class="mid"></div></div>
+    <div class="row"><span>Gas fill (100 % = pressure height)</span><span id="fill">0 %</span></div>
+    <div class="bar"><div id="fillBar" class="fill"></div></div>
+    <div class="grid2">
+      <div class="row"><span>Superheat</span><span id="sh">0 K</span></div>
+      <div class="row"><span>Ballast</span><span id="ballast">10 kg</span></div>
+      <div class="row"><span>Ballonet</span><span id="ballonet">0 %</span></div>
+      <div class="row"><span>Gas vented</span><span id="vented">0 g</span></div>
+    </div>
+    <div class="ctl">
+      <span>Ballonet trim</span><div class="track"><i id="blt"></i></div>
+      <span>Seat</span><div class="track"><i id="shift"></i></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Power</h2>
+    <div class="power">
+      <div>
+        <div class="row"><span>Battery</span><span id="soc">100 %</span></div>
+        <div class="bar"><div id="socBar" class="fill ok"></div></div>
+        <div class="row"><span>Solar</span><span id="solar">0 W</span></div>
+        <div class="row"><span>Pedals</span><span id="pedal">not pedalling</span></div>
+        <div class="bar" title="Stamina"><div id="stam" class="fill"></div></div>
+        <div class="row"><span>Motors</span><span id="motors">0 W</span></div>
+        <div class="row"><span>Net to battery</span><span id="net">0 W</span></div>
+      </div>
+      <div style="text-align:center">
+        <div class="thr"><div class="tcol"><div id="thrL" class="tbar"></div></div><div class="tcol"><div id="thrR" class="tbar"></div></div></div>
+        <div style="font-size:11px;color:var(--dim);margin-top:4px">L · R</div>
+        <div style="font-size:12px;margin-top:4px">Tilt <b id="tilt">0°</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="mini">
+  <div><b id="m_hdg">0</b><span>heading</span></div>
+  <div><b id="m_ias">0</b><span>km/h air</span></div>
+  <div><b id="m_agl">0</b><span>m AGL</span></div>
+  <div><b id="m_vs">0</b><span>m/s climb</span></div>
+  <div><b id="m_heavy">0</b><span>kg heavy</span></div>
+  <div><b id="m_soc">100</b><span>% batt.</span></div>
+</div>
+<div id="touchUI">
+  <div id="trimDrawer">
+    <span>Elevator trim</span><button class="tb" data-hold="KeyI">Nose ▼</button><button class="tb" data-hold="KeyK">Nose ▲</button>
+    <span>Ballonet air</span><button class="tb" data-hold="BracketLeft">Aft</button><button class="tb" data-hold="BracketRight">Fwd</button>
+    <span>Seat</span><button class="tb" data-hold="Comma">Aft</button><button class="tb" data-hold="Period">Fwd</button>
+    <button class="tb" data-tap="KeyT">Level props</button><button class="tb" data-tap="KeyZ">Idle</button><button class="tb" data-tap="KeyM">Sound</button>
+  </div>
+  <div class="tleft">
+    <div class="slider" id="thrSlider"><span class="lab">Throttle</span><div class="rail"></div><div class="zero"></div><div class="sfill"></div><div class="thumb"></div><span class="val" id="thrVal">0 %</span></div>
+    <div class="slider" id="tiltSlider"><span class="lab">Tilt</span><div class="rail"></div><div class="zero"></div><div class="sfill"></div><div class="thumb"></div><span class="val" id="tiltVal">0°</span></div>
+    <div class="tcolb">
+      <div class="yaw"><button class="tb" data-hold="KeyQ">◀</button><button class="tb" data-hold="KeyE">▶</button></div>
+    </div>
+  </div>
+  <div class="tright">
+    <div class="tbtns">
+      <button class="tb" data-tap="KeyH">Release</button>
+      <button class="tb" data-tap="KeyC">View</button>
+      <button class="tb" data-tap="Slash">Help</button>
+      <button class="tb warnb" data-hold="KeyV">Vent</button>
+      <button class="tb" data-hold="KeyB">Ballast</button>
+      <button class="tb" data-tap="KeyP" id="t_pedal">Pedal</button>
+      <button class="tb" id="t_trim">Trim</button>
+      <button class="tb" id="t_gauges">Gauges</button>
+      <button class="tb" id="t_full">Full screen</button>
+    </div>
+    <div id="stick"><div class="knob"></div></div>
+  </div>
+</div>
+<div id="rotate"><div><p>Turn your phone sideways to fly.</p><button class="tb" id="rotateGo" style="margin:auto">Continue anyway</button></div></div>
+
+<div class="overlay" id="help"><div class="sheet"><h2 id="helpTitle">Keys</h2><div id="helpList"></div>
+  <p class="note" id="helpNote">Start: you are on the mast, weighed off a little heavy. Add some throttle, tilt the props up a little, press H, and climb away into the wind. To lose height, vent gas or point the props down; to gain it, dump water or tilt them up. The ship swings slowly and wanders in yaw, so steer early and gently.</p><div class="btns"><button class="primary" id="helpClose">Got it</button></div></div></div>
+
+<div id="photo"><div class="ph">
+  <div class="set"><label for="p_fov">Field of view</label><input type="range" id="p_fov" min="10" max="100" step="1" value="50"><output id="po_fov"></output></div>
+  <div class="set"><label for="p_dist">Distance</label><input type="range" id="p_dist" min="8" max="600" step="1" value="60"><output id="po_dist"></output></div>
+  <p class="note">Drag to move around the airship, wheel or pinch to change the distance.</p>
+  <div class="btns"><button class="primary" id="p_save">Save picture</button><button id="p_exit">Back to flying</button></div>
+</div></div>
+<div class="overlay" id="menu"><div class="sheet">
+  <h2>Paused</h2>
+  <div class="set"><label for="s_place">Place</label><select id="s_place"><option value="alpine">Alpine river valley</option><option value="jungle">Jungle falls</option><option value="lauterbrunnen">Lauterbrunnen, Switzerland</option></select><output id="o_place"></output></div>
+  <div class="set" id="spotRow" hidden><label for="s_spot">Start at</label><select id="s_spot"></select><button id="b_spot" class="tb">Go</button></div>
+  <div class="set"><label for="s_preset">Light and weather</label><select id="s_preset"><option value="custom">As set below</option><option value="misty">Misty morning</option><option value="clear">Clear alpine afternoon</option><option value="golden">Golden evening</option><option value="night">Moonlit night</option></select><output id="o_preset"></output></div>
+  <div class="set"><label for="s_hour">Time of day</label><input type="range" id="s_hour" min="4.5" max="23.5" step="0.25"><output id="o_hour"></output></div>
+  <div class="set"><label for="s_rate">Sim speed</label><select id="s_rate"><option value="1">1× (real time)</option><option value="2">2×</option><option value="4">4×</option></select><output id="o_rate"></output></div>
+  <div class="set"><label for="s_wind">Wind at 50 m</label><input type="range" id="s_wind" min="0" max="35" step="1"><output id="o_wind"></output></div>
+  <div class="set"><label for="s_windFrom">Wind from</label><input type="range" id="s_windFrom" min="0" max="355" step="5"><output id="o_windFrom"></output></div>
+  <div class="set"><label for="s_gust">Gusts</label><input type="range" id="s_gust" min="0" max="2" step="0.5"><output id="o_gust"></output></div>
+  <div class="set"><label for="s_clouds">Cloud cover</label><input type="range" id="s_clouds" min="0" max="0.8" step="0.05"><output id="o_clouds"></output></div>
+  <div class="set"><label for="s_reflections">Water reflections</label><select id="s_reflections"><option value="on">On</option><option value="off">Off (sky only, faster)</option></select><output id="o_reflections"></output></div>
+  <div class="set"><label for="s_heaviness">Weigh-off at start</label><input type="range" id="s_heaviness" min="-4" max="10" step="1"><output id="o_heaviness"></output></div>
+  <div class="set"><label for="s_quality">Graphics</label><select id="s_quality"><option value="phone">Phone</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select><output id="o_quality"></output></div>
+  <div class="btns">
+    <button class="primary" id="b_resume">Resume</button>
+    <button id="b_mast">Restart on the mast</button>
+    <button id="b_air">Start in the air</button>
+    <button id="b_photo">Photo mode</button>
+    <button id="b_hud">Hide instruments</button>
+    <button id="b_keys">Keys</button>
+    <button id="b_mute">Sound off</button>
+  </div>
+  <p class="note">Flight model built from the single-seat study's config C: 209 m³ hydrogen, 17.0 × 4.85 m, 201 kg, 0.5 kWh battery, six 100 W flexible panels, pedal generator. A design tool for feel, not a certified trainer. Weigh-off changes take effect on restart.</p>
+</div></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

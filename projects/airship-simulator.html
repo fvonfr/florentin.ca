@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airship Simulator - Florentin von Frankenberg</title>
+  <meta name="description" content="A browser simulator for flying a small electric blimp through a real Swiss valley, Lauterbrunnen.">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/site.css" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GH5WZ3FJB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0GH5WZ3FJB');
+  </script>
+
+
+<link rel="canonical" href="https://florentin.ca/projects/airship-simulator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/design.css">
+<style>
+  .sim-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.5rem; margin: 1.6rem 0 2.5rem; }
+  .sim-gallery figure { margin: 0; min-width: 0; }
+  .sim-gallery figure.wide { grid-column: 1 / -1; }
+  .sim-gallery a { display: block; }
+  .sim-gallery img { display: block; width: 100%; height: auto; border-radius: 3px; }
+  .sim-gallery figcaption { margin-top: .55rem; text-align: left; }
+  @media (max-width: 760px) { .sim-gallery { grid-template-columns: minmax(0, 1fr); } .sim-gallery figure.wide { grid-column: auto; } }
+</style>
+</head>
+<body class="site detail">
+<header class="site-header"><a class="brand" href="/index.html">Florentin von Frankenberg</a>
+    <nav aria-label="Main navigation">
+      <a href="/index.html">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/projects.html" aria-current="page">Projects</a>
+      <a href="/photos.html">Photos</a>
+      <a href="/fiction.html">Fiction</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Airship Simulator</h1>
+    <p class="lede">A browser simulator for flying a small single-seat electric blimp through a real Swiss valley: Lauterbrunnen, its cliffs, its waterfalls and the village under Staubbach Falls.</p>
+
+    <img src="/assets/airship-simulator/beside-staubbach.webp" alt="Flying beside the cliff of Staubbach Falls above Lauterbrunnen village" class="inline-image" width="1575" height="515">
+    <p class="caption">Beside Staubbach Falls, above Lauterbrunnen village.</p>
+
+    <div class="cta-box">
+      <p class="mb-3">It runs in your browser on a computer or a phone, with keyboard, gamepad or touch controls. It downloads 20 to 30 MB of map data, so the first load takes a moment.</p>
+      <a href="/airship-simulator/" class="btn btn-primary" target="_blank" rel="noopener">Fly the airship</a>
+    </div>
+
+    <h2>What it is</h2>
+    <p>The airship is a small blimp with two tilting electric props, a battery, solar panels and pedals. The flight model handles lift and gas, ballast, superheat, the ballonet, and wind that rolls over the terrain and gusts in the valley. There are no missions or scores. You pick a starting spot, such as beside Staubbach, at the station as a train comes in, over a pasture with cows or high above the valley with the Jungfrau behind, and fly where you like.</p>
+    <p>The valley is built from real Swiss elevation data and aerial photos. Around the village the trees, chalets, roads and railways come from survey and map data, and trains run on the real lines to Wengen and Mürren.</p>
+
+    <section aria-labelledby="screens-heading">
+      <h2 id="screens-heading">Screenshots</h2>
+      <div class="sim-gallery">
+        <figure>
+          <a href="/assets/airship-simulator/forest-above-the-valley.webp" target="_blank" rel="noopener"><img src="/assets/airship-simulator/forest-above-the-valley.webp" width="1405" height="793" alt="Forested slopes and cliffs above the Lauterbrunnen valley" loading="lazy" decoding="async"></a>
+          <figcaption class="caption">Forest and cliffs above the valley</figcaption>
+        </figure>
+        <figure>
+          <a href="/assets/airship-simulator/dusk-jungfrau.webp" target="_blank" rel="noopener"><img src="/assets/airship-simulator/dusk-jungfrau.webp" width="1316" height="827" alt="The airship over Lauterbrunnen at dusk with the Jungfrau behind" loading="lazy" decoding="async"></a>
+          <figcaption class="caption">Dusk over Lauterbrunnen</figcaption>
+        </figure>
+        <figure class="wide">
+          <a href="/assets/airship-simulator/pasture-above-wengen.webp" target="_blank" rel="noopener"><img src="/assets/airship-simulator/pasture-above-wengen.webp" width="1600" height="629" alt="The airship over a mountain pasture above the valley" loading="lazy" decoding="async"></a>
+          <figcaption class="caption">Over a mountain pasture</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <h2>How it’s built</h2>
+    <p>Three.js and WebGL in the browser, with no build step. The terrain, trees, buildings, water and volumetric clouds are drawn with custom shaders. I built it with Claude Code, starting from the single-seat blimp in my airship design studies.</p>
+
+    <h2>Credits</h2>
+    <p class="note">Terrain and aerial photos © swisstopo, with EU-DEM (Copernicus) for the wider area. Roads, railways, buildings and streams © OpenStreetMap contributors (ODbL). Ground, rock, roof and wall textures from Poly Haven (CC0). Trees made with EZ-Tree by Daniel Greenheck (MIT). Rendering by three.js (MIT).</p>
+
+    <p><a href="/projects.html" class="btn btn-primary mt-4">← Back to Projects</a></p>
+  </div>
+</body>
+</html>

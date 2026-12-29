@@ -9,3 +9,11 @@ Append dated entries for consequential decisions, rationale, discoveries, failed
 - Removed the temporary design-review directory, banner, internal URL prefixes, and no-index metadata; relocated the shared stylesheet, gallery script and artwork to regular site paths. Existing Google Analytics configuration and public URLs are preserved.
 - Updated the Shadow of Victory publisher so new chapters retain the redesign and receive their own canonical URLs. Verified the publisher against the existing pinned reader edition (30 chapters plus prologue, 93,040 words); its check passes with no generated changes after refreshing the release manifest.
 - Established this logbook, STATUS.md, and maintainer guidance.
+
+## 2026-12-29 — Airship Simulator page and hosted simulator
+
+- Added `projects/airship-simulator.html` with four of Florentin's screenshots (web copies in `assets/airship-simulator/`, cropped to remove app overlays) and a card on the Projects page. The home page "Latest projects" grid was left unchanged.
+- Hosted a copy of the simulator (round 2, Lauterbrunnen, about 30 MB) at `/airship-simulator/`. Its source of truth is `simulator/` on the `claude/lauterbrunnen-round2` branch of the private airship-studies repository; this folder is a deployable copy and is not edited here.
+- The simulator's `vendor/` folder is renamed `lib/` here, because GitHub Pages' Jekyll build excludes folders named `vendor` by default. Import paths in `airship-simulator/js/` were rewritten to match.
+- Third-party data and assets are credited on the project page and in `airship-simulator/data/lauterbrunnen/README.md`: swisstopo terrain and aerial photos, EU-DEM, OpenStreetMap (ODbL), Poly Haven (CC0), EZ-Tree (MIT), three.js (MIT).
+- Verified locally: pages render on desktop and phone widths, all images load, and the simulator loads to Ready in a headless browser with a software renderer. Not yet verified on a real GPU or on GitHub Pages.
