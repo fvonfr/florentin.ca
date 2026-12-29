@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electric Outboard Motor Project</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Analytics -->
+    
+    
+
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+      flex-wrap: wrap;
+      gap: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background-color: white;
+            border-radius: 8px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8em;
+            color: #0077b5;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            padding: 0 15px;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #0077b5;
+        }
+
+        /* Content Container */
+        .content {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        h1, h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        /* Responsive Video */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+        }
+    </style>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://florentin.ca/projects/electric-outboard.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/preview/design.css">
+</head>
+<body class="preview detail">
+<div class="preview-bar"><span>Design preview</span><a href="/projects/electric-outboard.html">View current site ↗</a></div>
+
+    <!-- Header with Navigation -->
+    <header class="site-header"><a class="brand" href="/preview/index.html">Florentin von Frankenberg</a>
+        <nav aria-label="Main navigation">
+            <a href="/preview/index.html">Home</a>
+            <a href="/preview/about.html">About</a>
+            <a href="/preview/projects.html" aria-current="page">Projects</a>
+            <a href="/preview/photos.html">Photos</a>
+      <a href="/preview/fiction.html">Fiction</a>
+        </nav>
+    </header>
+
+    <div class="content">
+        <h1>Electric Outboard Motor Project</h1>
+
+        <p>I wanted to build an electric outboard motor that operates in the 50V range, as existing 12V options didn’t meet my needs. Other electric outboards on the market were expensive, and I already had the parts to create my own.</p>
+
+        <p>I used the B-series propeller generator to create CAD files for a custom propeller, optimized for the speed and RPM I was targeting. I 3D-printed the propeller (strengthened with a cyanoacrylate coating) and connected it to a large brushless outrunner motor I had on hand. I was thrilled when I later saw <a href="https://www.youtube.com/watch?v=WvjTr4lNbuU" target="_blank">rctestflight</a> follow a nearly identical design path in his YouTube series!</p>
+
+        <!-- Electric Outboard Thumbnail -->
+        <!-- Electric Outboard Thumbnail with Responsive Styling -->
+        <img src="/photos/electric-outboard-thumbnail.jpg" alt="Electric Outboard Thumbnail" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); margin-top: 20px;">
+
+        <p>To protect the motor, I kept the stock stainless bearings but coated the stator with marine-grade epoxy. I mounted the motor using an existing Minnkota system and designed a hydrodynamic fairing to surround the outrunner. After testing it on my 16-foot sailboat, I was pleased with its efficiency in the speed range I needed.</p>
+
+        <!-- Responsive Video Container -->
+        <h2>Project Overview Video</h2>
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/HPpCAjNR0hc?si=SFxsjac0bDbeOQWK" allowfullscreen></iframe>
+        </div>
+
+        <h2>More Documentation Coming Soon</h2>
+        <p>In the future, I’ll be adding more detailed documentation and images to illustrate each part of the process. Stay tuned for updates!</p>
+
+        <p><a href="/preview/projects.html">← Back to Projects</a></p>
+    </div>
+
+</body>
+</html>
