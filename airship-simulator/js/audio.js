@@ -19,17 +19,43 @@ export class SoundEngine {
     for (let i = 0; i < len; i++) { w[i] = Math.random() * 2 - 1; last = (last + 0.02 * w[i]) / 1.02; b[i] = last * 3.5; }
     const src = (buf) => { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.start(0, Math.random() * 2); return s; };
 
-    // wind: broadband rush + low buffet
-    this.windBand = ctx.createBiquadFilter(); this.windBand.type = 'bandpass'; this.windBand.Q.value = 0.6; this.windBand.frequency.value = 500;
+    // wind: a soft, shifting breeze rather than steady hiss. Pink noise (darker than white)
+    // through a low-pass "body" and a band-pass "whoosh" whose pitch and level drift with a
+    // slow random gust envelope, plus a faint airy layer on top and a low buffet.
+    const plen = ctx.sampleRate * 11;
+    const pink = ctx.createBuffer(2, plen, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const d = pink.getChannelData(c);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < plen; i++) {
+        const x = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + x * 0.0555179; b1 = 0.99332 * b1 + x * 0.0750759; b2 = 0.96900 * b2 + x * 0.1538520;
+        b3 = 0.86650 * b3 + x * 0.3104856; b4 = 0.55000 * b4 + x * 0.5329522; b5 = -0.7616 * b5 - x * 0.0168980;
+        d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + x * 0.5362) * 0.11; b6 = x * 0.115926;
+      }
+      // fade the loop seam
+      const f = Math.floor(ctx.sampleRate * 0.25);
+      for (let i = 0; i < f; i++) { const a = i / f; d[i] = d[i] * a + d[plen - f + i] * (1 - a); }
+    }
+    this.windBody = ctx.createBiquadFilter(); this.windBody.type = 'lowpass'; this.windBody.frequency.value = 500; this.windBody.Q.value = 0.5;
     this.windGain = ctx.createGain(); this.windGain.gain.value = 0;
-    src(white).connect(this.windBand); this.windBand.connect(this.windGain); this.windGain.connect(this.master);
-    this.buffetLP = ctx.createBiquadFilter(); this.buffetLP.type = 'lowpass'; this.buffetLP.frequency.value = 120;
+    src(pink).connect(this.windBody); this.windBody.connect(this.windGain); this.windGain.connect(this.master);
+    this.windBand = ctx.createBiquadFilter(); this.windBand.type = 'bandpass'; this.windBand.Q.value = 1.4; this.windBand.frequency.value = 400;
+    this.whooshGain = ctx.createGain(); this.whooshGain.gain.value = 0;
+    src(pink).connect(this.windBand); this.windBand.connect(this.whooshGain); this.whooshGain.connect(this.master);
+    this.airHP = ctx.createBiquadFilter(); this.airHP.type = 'highpass'; this.airHP.frequency.value = 2500; this.airHP.Q.value = 0.3;
+    this.airLP = ctx.createBiquadFilter(); this.airLP.type = 'lowpass'; this.airLP.frequency.value = 6000;
+    this.airGain = ctx.createGain(); this.airGain.gain.value = 0;
+    src(pink).connect(this.airHP); this.airHP.connect(this.airLP); this.airLP.connect(this.airGain); this.airGain.connect(this.master);
+    this.buffetLP = ctx.createBiquadFilter(); this.buffetLP.type = 'lowpass'; this.buffetLP.frequency.value = 110;
     this.buffetGain = ctx.createGain(); this.buffetGain.gain.value = 0;
     src(brown).connect(this.buffetLP); this.buffetLP.connect(this.buffetGain); this.buffetGain.connect(this.master);
-    // a soft whistle in the rigging at higher speeds
-    this.whistle = ctx.createBiquadFilter(); this.whistle.type = 'bandpass'; this.whistle.Q.value = 18; this.whistle.frequency.value = 1400;
+    // a faint whistle in the rigging, only when going fast
+    this.whistle = ctx.createBiquadFilter(); this.whistle.type = 'bandpass'; this.whistle.Q.value = 14; this.whistle.frequency.value = 1400;
     this.whistleGain = ctx.createGain(); this.whistleGain.gain.value = 0;
-    src(white).connect(this.whistle); this.whistle.connect(this.whistleGain); this.whistleGain.connect(this.master);
+    src(pink).connect(this.whistle); this.whistle.connect(this.whistleGain); this.whistleGain.connect(this.master);
+    // slow random gust envelopes (Ornstein-Uhlenbeck style), updated each frame
+    this.gustA = 0; this.gustB = 0; this.gustP = 0;
 
     // props
     this.props = [0, 1].map((i) => {
@@ -88,13 +114,23 @@ export class SoundEngine {
     const near = cockpit ? 1 : view === 'chase' ? 0.55 : 0.25;
     const rel = st.relWind ? Math.hypot(st.relWind[0], st.relWind[1], st.relWind[2]) : 0;
     const gust = Math.min(1, (st.windSigma || 0) / 2);
-    // wind
+    // wind: level follows the airflow past the ship, with slow swells so it breathes
     const wv = Math.min(1, rel / 9);
-    this.windGain.gain.setTargetAtTime((0.015 + 0.42 * wv * wv) * near, t, k);
-    this.windBand.frequency.setTargetAtTime(280 + 1100 * wv, t, k);
-    this.buffetGain.gain.setTargetAtTime((0.06 * wv + 0.18 * gust * wv) * near, t, 0.15);
-    this.whistleGain.gain.setTargetAtTime(Math.max(0, wv - 0.55) * 0.05 * near, t, k);
-    this.whistle.frequency.setTargetAtTime(1100 + 900 * wv, t, k);
+    const gdt = Number.isFinite(dt) ? Math.min(0.1, Math.max(0, dt)) : 0;
+    const ou = (x, tau, sig) => (Number.isFinite(x) ? x : 0) + (-(Number.isFinite(x) ? x : 0) / tau) * gdt + sig * Math.sqrt(2 * gdt / tau) * (Math.random() * 2 - 1) * 1.7;
+    this.gustA = Math.max(-1.5, Math.min(1.5, ou(this.gustA, 3.5, 0.6)));
+    this.gustB = Math.max(-1.5, Math.min(1.5, ou(this.gustB, 7, 0.6)));
+    this.gustP = Math.max(-1.5, Math.min(1.5, ou(this.gustP, 5, 0.6)));
+    const swell = Math.max(0.25, 1 + 0.45 * this.gustA + 0.25 * this.gustB + 0.6 * gust * this.gustA);
+    const level = (0.004 + 0.11 * Math.pow(wv, 1.6)) * near;
+    this.windGain.gain.setTargetAtTime(level * (0.7 + 0.3 * swell), t, 0.4);
+    this.windBody.frequency.setTargetAtTime(260 + 520 * wv + 120 * this.gustB, t, 0.6);
+    this.whooshGain.gain.setTargetAtTime(level * 0.9 * swell * swell * 0.6, t, 0.5);
+    this.windBand.frequency.setTargetAtTime(Math.max(150, 240 + 420 * wv + 160 * this.gustP + 120 * this.gustA), t, 0.7);
+    this.airGain.gain.setTargetAtTime(level * 0.08 * Math.max(0, swell - 0.6), t, 0.5);
+    this.buffetGain.gain.setTargetAtTime((0.03 * wv + 0.09 * gust * wv) * near * Math.max(0.3, swell), t, 0.25);
+    this.whistleGain.gain.setTargetAtTime(Math.max(0, wv - 0.75) * 0.02 * near, t, 0.3);
+    this.whistle.frequency.setTargetAtTime(1100 + 900 * wv, t, 0.3);
     // props
     for (let i = 0; i < 2; i++) {
       const p = this.props[i], ps = st.props ? st.props[i] : null;
