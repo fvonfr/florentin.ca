@@ -19,12 +19,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/preview/design.css">
 <style>
-  .game-art-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 1.6rem 0 2.5rem; }
-  .game-art-gallery figure { margin: 0; min-width: 0; }
+  .game-art-gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; gap: 1.5rem; margin: 1.6rem 0 2.5rem; }
+  .game-art-gallery figure { margin: 0; min-width: 0; grid-column: span 2; }
+  .game-art-gallery figure:nth-child(-n+3) { grid-column: span 3; }
+  .game-art-gallery figure:first-child { grid-row: span 2; }
   .game-art-gallery a { display: block; }
   .game-art-gallery img { display: block; width: 100%; height: auto; border-radius: 3px; }
   .game-art-gallery figcaption { margin-top: .55rem; text-align: left; }
-  @media (max-width: 630px) { .game-art-gallery { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    .game-art-gallery { grid-template-columns: minmax(0, 1fr); }
+    .game-art-gallery figure:nth-child(n) { grid-column: auto; grid-row: auto; }
+  }
 </style>
 </head>
 <body class="preview detail">
@@ -66,27 +71,27 @@
       <h2 id="artwork-heading">Artwork</h2>
       <div class="game-art-gallery">
         <figure>
-          <a href="/preview/assets/follow-the-blue/misty-forest-path.webp" target="_blank" rel="noopener"><img src="/preview/assets/follow-the-blue/misty-forest-path.webp" alt="A misty woodland path" loading="lazy" decoding="async"></a>
+          <a href="/preview/assets/follow-the-blue/misty-forest-path.webp" target="_blank" rel="noopener"><img src="/preview/assets/follow-the-blue/misty-forest-path.webp" width="1149" height="1369" alt="A misty woodland path" loading="lazy" decoding="async"></a>
           <figcaption class="caption">The forest path</figcaption>
         </figure>
         <figure>
-          <a href="/preview/assets/follow-the-blue/stranger-cutscene.webp" target="_blank" rel="noopener"><img src="/preview/assets/follow-the-blue/stranger-cutscene.webp" alt="A painted scene of the stranger beside his fire" loading="lazy" decoding="async"></a>
+          <a href="/preview/assets/follow-the-blue/stranger-cutscene.webp" target="_blank" rel="noopener"><img src="/preview/assets/follow-the-blue/stranger-cutscene.webp" width="1672" height="941" alt="A painted scene of the stranger beside his fire" loading="lazy" decoding="async"></a>
           <figcaption class="caption">The stranger by the fire</figcaption>
         </figure>
         <figure>
-          <a href="/preview/assets/follow-the-blue/scriptorium-cutscene.webp" target="_blank" rel="noopener"><img src="/preview/assets/follow-the-blue/scriptorium-cutscene.webp" alt="A story painting of the Scriptorium" loading="lazy" decoding="async"></a>
+          <a href="/preview/assets/follow-the-blue/scriptorium-cutscene.webp" target="_blank" rel="noopener"><img src="/preview/assets/follow-the-blue/scriptorium-cutscene.webp" width="1672" height="941" alt="A story painting of the Scriptorium" loading="lazy" decoding="async"></a>
           <figcaption class="caption">The Scriptorium</figcaption>
         </figure>
         <figure>
-          <a href="/preview/assets/follow-the-blue/warden-cutscene.webp" target="_blank" rel="noopener"><img src="/preview/assets/follow-the-blue/warden-cutscene.webp" alt="A story painting of the Warden" loading="lazy" decoding="async"></a>
+          <a href="/preview/assets/follow-the-blue/warden-cutscene.webp" target="_blank" rel="noopener"><img src="/preview/assets/follow-the-blue/warden-cutscene.webp" width="1672" height="941" alt="A story painting of the Warden" loading="lazy" decoding="async"></a>
           <figcaption class="caption">The Warden</figcaption>
         </figure>
         <figure>
-          <a href="/preview/assets/follow-the-blue/tent-cutscene.webp" target="_blank" rel="noopener"><img src="/preview/assets/follow-the-blue/tent-cutscene.webp" alt="A story painting of the pavilion" loading="lazy" decoding="async"></a>
+          <a href="/preview/assets/follow-the-blue/tent-cutscene.webp" target="_blank" rel="noopener"><img src="/preview/assets/follow-the-blue/tent-cutscene.webp" width="1672" height="941" alt="A story painting of the pavilion" loading="lazy" decoding="async"></a>
           <figcaption class="caption">The pavilion</figcaption>
         </figure>
         <figure>
-          <a href="/preview/assets/follow-the-blue/first-oak-cutscene.webp" target="_blank" rel="noopener"><img src="/preview/assets/follow-the-blue/first-oak-cutscene.webp" alt="A story painting of the First Oak" loading="lazy" decoding="async"></a>
+          <a href="/preview/assets/follow-the-blue/first-oak-cutscene.webp" target="_blank" rel="noopener"><img src="/preview/assets/follow-the-blue/first-oak-cutscene.webp" width="1672" height="941" alt="A story painting of the First Oak" loading="lazy" decoding="async"></a>
           <figcaption class="caption">The First Oak</figcaption>
         </figure>
       </div>
