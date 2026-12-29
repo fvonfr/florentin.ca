@@ -11,12 +11,13 @@ import { Post } from './post.js';
 import { LAUT } from './terrain.js';
 import { ShipModel } from './shipmodel.js';
 import { SoundEngine } from './audio.js';
+import { Music } from './music.js';
 import { Controls, KEYMAP } from './controls.js';
 import { HUD } from './hud.js';
 import { setupTouch, TOUCH_HELP } from './touch.js';
 
 const $ = (id) => document.getElementById(id);
-const DEFAULTS = { place: 'lauterbrunnen', hour: 7.5, rate: 1, wind: 10, windFrom: 250, gust: 1, clouds: 0.3, quality: 'high', heaviness: 2, reflections: 'on' };
+const DEFAULTS = { place: 'lauterbrunnen', hour: 7.5, rate: 1, wind: 10, windFrom: 250, gust: 1, clouds: 0.3, quality: 'high', heaviness: 2, reflections: 'on', music: 'on', musicVol: 50 };
 const isTouch = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
 let settings = { ...DEFAULTS, quality: isTouch ? 'phone' : DEFAULTS.quality };
 try { Object.assign(settings, JSON.parse(localStorage.getItem('airshipSim.settings') || '{}')); } catch (e) { /* storage unavailable */ }
@@ -64,6 +65,8 @@ async function boot() {
   const post = new Post(renderer, world.scene, camera);
   post.configure(settings.quality);
   const sound = new SoundEngine();
+  const music = new Music();
+  music.setOn(settings.music !== 'off'); music.setVolume(settings.musicVol / 100);
   const controls = new Controls();
   const hud = new HUD();
 
@@ -254,12 +257,13 @@ async function boot() {
     for (const [k, v] of Object.entries(P)) { settings[k] = v; $('s_' + k).value = v; $('s_' + k).dispatchEvent(new Event('show')); applySettings(k); }
     save();
   });
-  const fields = ['place', 'hour', 'rate', 'wind', 'windFrom', 'gust', 'clouds', 'quality', 'reflections', 'heaviness'];
+  const fields = ['place', 'hour', 'rate', 'wind', 'windFrom', 'gust', 'clouds', 'quality', 'reflections', 'heaviness', 'music', 'musicVol'];
   const labels = {
     place: (v) => (v === PLACE ? '' : 'reloads'),
     hour: (v) => { const h = Math.floor(v), m = Math.round((v - h) * 60); return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`; },
     rate: (v) => `${v}×`, wind: (v) => `${v} km/h`, windFrom: (v) => `${v}° (${['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(v / 45) % 8]})`,
     gust: (v) => ['calm', 'light', 'normal', 'gusty', 'rough'][Math.round(v * 2)] || v, clouds: (v) => `${Math.round(v * 100)} %`, quality: (v) => v, reflections: (v) => v, heaviness: (v) => `${v} kg heavy`,
+    music: (v) => v, musicVol: (v) => `${v} %`,
   };
   for (const f of fields) {
     const el = $('s_' + f);
@@ -285,6 +289,8 @@ async function boot() {
     if (f === 'reflections') world.setReflections(settings.reflections !== 'off');
     if (f === 'quality') { world.setQuality(settings.quality); post.configure(settings.quality); resize(); }
     if (f === 'hour') { hour0 = settings.hour - simTime / 3600; }
+    if (f === 'music') music.setOn(settings.music !== 'off');
+    if (f === 'musicVol') { music.setVolume(settings.musicVol / 100); }
     if (['hour', 'clouds', 'wind', 'gust'].includes(f) && document.activeElement && document.activeElement.id === 's_' + f) { $('s_preset').value = 'custom'; world.preset = 'custom'; }
   }
   function toggleMenu(force) {
@@ -327,12 +333,14 @@ async function boot() {
   await new Promise((r) => startBtn.addEventListener('click', r, { once: true }));
   if (spots.length && +$('startSpot').value >= 0) restart('air', spots[+$('startSpot').value]);
   sound.start();
+  music.start();
   $('loading').remove();
   $('help').classList.add('show');
   setTimeout(() => $('help').classList.remove('show'), 14000);
 
   // handle for testing from the browser console
   window.__sim = {
+    music,
     ship, settings, world, cam, terrain,
     view: (v) => { view = v; cam.smoothPos = null; },
     spots, spot: (i) => restart('air', spots[i]),
