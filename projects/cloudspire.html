@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cloudspire - Florentin von Frankenberg</title>
-  <meta name="description" content="An agent that builds a 3D world from a written spec.">
+  <meta name="description" content="Cloudspire is an AI-assisted worldbuilding experiment: a colossal wizard tower with a walkable browser prototype and a vision for VR exploration.">
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
   <link href="/css/site.css" rel="stylesheet">
@@ -24,6 +24,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/design.css">
+<style>
+  .cloudspire-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; align-items:start; margin:1.6rem 0 2.5rem; }
+  .cloudspire-gallery figure, .cloudspire-feature { margin:0; min-width:0; }
+  .cloudspire-gallery .wide { grid-column:1 / -1; }
+  .cloudspire-gallery img, .cloudspire-feature img { display:block; width:100%; height:auto; border-radius:3px; }
+  .cloudspire-gallery figcaption, .cloudspire-feature figcaption { text-align:left; margin:.55rem 0 0; }
+  .cloudspire-gallery a, .cloudspire-feature a { display:block; }
+  .cloudspire-feature { margin:1.6rem 0 2.6rem; }
+  @media(max-width:760px) { .cloudspire-gallery { grid-template-columns:minmax(0,1fr); } .cloudspire-gallery .wide { grid-column:auto; } }
+</style>
 </head>
 <body class="site detail">
 <header class="site-header"><a class="brand" href="/index.html">Florentin von Frankenberg</a>
@@ -38,26 +48,60 @@
 
   <div class="container">
     <h1>Cloudspire</h1>
-    <p class="lede">An agent that builds a 3D world from a written spec. I describe a colossal sky tower in rules and a reference image; the agent turns it into a world file, Blender builds it, renders it, critiques the render and revises.</p>
+    <p class="lede">An experiment in building a vast, explorable wizard tower with AI agents. Cloudspire is a place of impossible heights, Gothic stonework, hanging gardens and waterfalls — and for the first time, I can actually wander around parts of it.</p>
 
-    <div class="two-up">
-      <figure><img src="/photos/projects/cloudspire-reference.jpg" alt="Painted reference image of a vast white and gold tower rising through clouds, with waterfalls and trees on its terraces" loading="lazy"><figcaption>The reference image I gave it.</figcaption></figure>
-      <figure><img src="/photos/projects/cloudspire-render.jpg" alt="Blender render of a pale blue and cream tower with many spires, ledges and hanging greenery" loading="lazy"><figcaption>One of the agent’s own renders, around its thirtieth try.</figcaption></figure>
+    <figure class="cloudspire-feature">
+      <a href="/assets/cloudspire/walk-pool.webp" target="_blank" rel="noopener"><img src="/assets/cloudspire/walk-pool.webp" width="1760" height="848" alt="First-person view of a pool on an elevated terrace, beside ornate Gothic windows and hanging greenery"></a>
+      <figcaption>December 2026 · An actual screenshot of the walkable prototype, looking across a pool terrace.</figcaption>
+    </figure>
+
+    <h2>From an image to a place</h2>
+    <p>I started with a visual idea: a colossal tower suspended high in the sky, full of peaceful gardens, extraordinary architecture and places to discover. In the eventual VR experience, learning magic would let you explore it in entirely new ways — climbing, gliding and flying between its many spires.</p>
+    <p>In December, the browser prototype reached an exciting milestone. I can explore sections of the tower at eye level, jump, fly, and look up at hundreds of metres of architecture overhead. The latest screenshot reports nine tower shafts and more than 25,000 human-scale pieces. There are ornate arches, blue and gold windows, balconies, pools, trees, vines and the beginnings of cascading waterfalls. It is still very much a work in progress, but it is starting to feel like an explorable place rather than just a 3D model.</p>
+
+    <div class="cloudspire-gallery">
+      <figure>
+        <a href="/assets/cloudspire/walk-looking-up.webp" target="_blank" rel="noopener"><img src="/assets/cloudspire/walk-looking-up.webp" width="1107" height="932" alt="Looking up at soaring columns, Gothic tracery, layered terraces and a waterfall in the prototype" loading="lazy" decoding="async"></a>
+        <figcaption>Looking up from the lower court. The detailing stays human-sized even as the tower becomes monumental.</figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/cloudspire/walk-overview.webp" target="_blank" rel="noopener"><img src="/assets/cloudspire/walk-overview.webp" width="1266" height="864" alt="An elevated overview of the partial tower, hanging garden, pool terrace and surrounding unfinished shafts" loading="lazy" decoding="async"></a>
+        <figcaption>Flying above the developed section gives a sense of the larger structure, with much still to build.</figcaption>
+      </figure>
     </div>
 
-    <h2>How it works</h2>
-    <ul>
-      <li><strong>Spec:</strong> I write the tower as a set of rules, plus a reference image.</li>
-      <li><strong>Build:</strong> the agent turns the spec into a world file, and Blender builds the model from it.</li>
-      <li><strong>Look:</strong> Blender renders it, and the agent looks at its own render next to the reference.</li>
-      <li><strong>Revise:</strong> it writes down what’s off and changes the world file, then goes round again.</li>
-    </ul>
+    <h2>What changed</h2>
+    <p>My initial approach was to have an agent generate geometry in Blender from a written spec, render it, compare the result with a reference image and revise. It produced interesting silhouettes, but optimizing a picture of a tower is very different from designing spaces that someone can walk through.</p>
+    <p>The newer approach separates the broad shape, spatial layout, architectural detail and atmosphere. Claude Code builds and refines a real 3D scene, assembling human-scale elements instead of stretching a handful of giant primitives to fill the tower. I can inspect the result in a three.js browser walkthrough and give feedback in natural language. The fast feedback loop and the ability to explore at eye level make it much easier to judge proportion, scale and composition.</p>
+    <p>The prototype builds on reusable architectural modules and procedural placement. The earlier modular experiments used Kenney's CC0 asset kits. I am still exploring how best to make the geometry, visual feedback and agent-driven iteration work together.</p>
 
-    <img src="/photos/projects/cloudspire-render-close.jpg" alt="Close-up render looking up at a tower's buttress, with gold caps on its columns" class="inline-image" loading="lazy" style="max-width:420px">
-    <p class="caption">A close-up render the agent uses to check details.</p>
+    <h2>Experiments with World Labs</h2>
+    <p>World Labs' Atlas and its Chisel scene-building workflow were particularly inspiring. They demonstrate a related idea: give an agent tools to arrange geometry and set viewpoints, then generate detailed imagery guided by the scene's spatial layout. I have been experimenting with Chisel to explore what Cloudspire could look like, while Claude has made surprisingly rapid progress on the walkable geometry without relying heavily on Chisel.</p>
+    <p>The distinction matters: the following images show the visual direction, not the current game's graphics. The goal is to bring the richness of that imagery into an actual navigable environment.</p>
 
-    <h2>Why</h2>
-    <p>I wanted to see whether an agent could work the way a person does: build, look, judge, fix. The render-and-critique loop is what lets it improve from one round to the next.</p>
+    <div class="cloudspire-gallery">
+      <figure class="wide">
+        <a href="/assets/cloudspire/chisel-pool.webp" target="_blank" rel="noopener"><img src="/assets/cloudspire/chisel-pool.webp" width="1501" height="816" alt="Chisel interface with a detailed generated visualization of a pool terrace and a wireframe scene preview" loading="lazy" decoding="async"></a>
+        <figcaption>Chisel experiment: a richly rendered vision of the pool terrace, with the scene-building interface visible. Not an in-game screenshot.</figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/cloudspire/garden-vision.webp" target="_blank" rel="noopener"><img src="/assets/cloudspire/garden-vision.webp" width="800" height="999" alt="Concept imagery of a tree-shaded garden beneath towering Gothic arches and waterfalls" loading="lazy" decoding="async"></a>
+        <figcaption>Concept imagery: the atmosphere I would love to achieve.</figcaption>
+      </figure>
+      <figure>
+        <img src="/photos/projects/cloudspire-reference.jpg" alt="Early reference image of a vast white and gold tower rising through clouds, with waterfalls and trees on its terraces" loading="lazy">
+        <figcaption>The original tower reference.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Where it started</h2>
+    <div class="two-up">
+      <figure><img src="/photos/projects/cloudspire-render.jpg" alt="Early Blender render of a pale blue and cream tower with many spires, ledges and hanging greenery" loading="lazy"><figcaption>One of the agent's early Blender renders, around its thirtieth try.</figcaption></figure>
+      <figure><img src="/photos/projects/cloudspire-render-close.jpg" alt="An early close-up Blender render looking up at a tower's buttress, with gold caps on its columns" loading="lazy"><figcaption>A close-up render used to check details.</figcaption></figure>
+    </div>
+
+    <h2>What's next</h2>
+    <p>The next challenge is to turn more of the tower into connected, satisfying spaces, improve the materials and atmosphere, and explore the experience in VR. I want to see whether an agent can build not just beautiful scenery, but a world that rewards curiosity.</p>
 
     <p><a href="/projects.html" class="btn btn-primary mt-4">← Back to Projects</a></p>
   </div>

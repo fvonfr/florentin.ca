@@ -18,3 +18,10 @@ Append dated entries for consequential decisions, rationale, discoveries, failed
 - Third-party data and assets are credited on the project page and in `airship-simulator/data/lauterbrunnen/README.md`: swisstopo terrain and aerial photos, EU-DEM, OpenStreetMap (ODbL), Poly Haven (CC0), EZ-Tree (MIT), three.js (MIT).
 - Verified locally: pages render on desktop and phone widths, all images load, and the simulator loads to Ready in a headless browser with a software renderer. After publishing, the live project page and images were checked, and the live simulator loaded its scripts and data; the checking browser had no WebGL, so 3D rendering on the live site was not seen. Not yet verified on a real GPU.
 - Later the same day: added the simulator's background music (two takes of "Cloudborne Caravan", `airship-simulator/music/`, about 7 MB, streamed after the Fly button rather than preloaded), playing by default and alternating, with Music on/off and volume in the simulator menu.
+
+## 2026-12-29 — Cloudspire progress update
+
+- Updated the existing Cloudspire project page and card to reflect the move from silhouette-focused Blender experiments to agent-assisted, human-scale architectural composition and first-person browser exploration. Retained the earlier renders as historical context.
+- Published the five supplied images under `assets/cloudspire/`; the project card uses concept imagery, explicitly distinguished from screenshots of the running prototype. World Labs Atlas/Chisel renders illustrate the visual goal rather than claiming finished in-game fidelity.
+- No playable build or private source was published; VR headset behavior and the exact implementation of the latest local changes remain unverified.
+- Checked the updated HTML and new media paths locally. Local headless browser rendering was unavailable; live deployment/layout verification is a separate check.
