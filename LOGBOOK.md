@@ -25,3 +25,8 @@ Append dated entries for consequential decisions, rationale, discoveries, failed
 - Published the five supplied images under `assets/cloudspire/`; the project card uses concept imagery, explicitly distinguished from screenshots of the running prototype. World Labs Atlas/Chisel renders illustrate the visual goal rather than claiming finished in-game fidelity.
 - No playable build or private source was published; VR headset behavior and the exact implementation of the latest local changes remain unverified.
 - Checked the updated HTML and new media paths locally. Local headless browser rendering was unavailable; live deployment/layout verification is a separate check.
+
+## 2026-12-29 — Cloudspire development journal
+
+- Reorganized the existing Cloudspire public page into chronological entries for May 18–20 (original vision and Blender feedback loop), September 14 (modular composition, browser-first validation and human-scale geometry), and December 29 (walkable prototype and Chisel experiments). Dates and early implementation history are drawn from contemporaneous project notes. The latest local implementation remains subject to confirmation; concept imagery is still clearly separate from prototype screenshots.
+- Retained the established project URL, project card, and all previously published artwork; no private source or prototype build was added.
