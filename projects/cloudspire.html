@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cloudspire - Florentin von Frankenberg</title>
-  <meta name="description" content="Cloudspire is an AI-assisted worldbuilding experiment: a colossal wizard tower with a walkable browser prototype and a vision for VR exploration.">
+  <meta name="description" content="Cloudspire is an AI-assisted worldbuilding experiment: a colossal wizard tower with flight, rune-cast magic, multiplayer and experimental VR. Watch gameplay and follow its development journal.">
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
   <link href="/css/site.css" rel="stylesheet">
@@ -32,6 +32,7 @@
   .cloudspire-gallery figcaption, .cloudspire-feature figcaption { text-align:left; margin:.55rem 0 0; }
   .cloudspire-gallery a, .cloudspire-feature a { display:block; }
   .cloudspire-feature { margin:1.6rem 0 2.6rem; }
+  .cloudspire-gameplay video { display:block; width:100%; height:auto; aspect-ratio:960 / 550; background:#192a2e; border-radius:3px; }
   .cloudspire-journal-nav { display:flex; flex-wrap:wrap; gap:.7rem 1.4rem; margin:1.8rem 0 2.7rem; padding:1rem 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:.9rem; font-weight:650; }
   body.site .cloudspire-journal-heading { margin:2.8rem 0 1.3rem; }
   .cloudspire-entry { border-top:1px solid var(--line); margin:0 0 3rem; padding-top:1.8rem; scroll-margin-top:1.5rem; }
@@ -61,10 +62,19 @@
     <p class="lede">An experiment in building a vast, explorable wizard tower with AI agents. Cloudspire is a place of impossible heights, Gothic stonework, hanging gardens and waterfalls — a world I want to be able to enter, rather than simply imagine.</p>
 
     <p>The goal is twofold: to create a VR experience built around wonder, exploration and discovery, and to find out whether an AI agent can build the world through natural-language direction alone, without me modelling, painting or placing its geometry by hand. Learning magic would give the tower new meaning: climbing, gliding and flying between spires, discovering gardens, rooms and places that were previously out of reach.</p>
+    <figure class="cloudspire-feature cloudspire-gameplay" aria-labelledby="gameplay-caption">
+      <video controls playsinline preload="none" poster="/assets/cloudspire/gameplay-poster.webp" width="960" height="550" aria-label="Cloudspire gameplay walkthrough, recorded 30 December 2026">
+        <source src="/assets/cloudspire/gameplay-2026-12-30.mp4" type="video/mp4">
+        Your browser cannot play the video. <a href="/assets/cloudspire/gameplay-2026-12-30.mp4">Watch the MP4 recording.</a>
+      </video>
+      <figcaption id="gameplay-caption">Gameplay, recorded 30 December 2026 (52 seconds, silent recording): flying around the tower, looking down at the valley and entering the Gravity Hall. The recording predates the new multiplayer and spellcasting features. <a href="#year-end-2026">Read the latest development update.</a></figcaption>
+    </figure>
+
     <nav class="cloudspire-journal-nav" aria-label="Development journal entries">
       <a href="#may-2026">May · First experiments</a>
       <a href="#september-2026">September · A different approach</a>
-      <a href="#december-2026">December · Walking the tower</a>
+      <a href="#december-2026">29 December · Walking the tower</a>
+      <a href="#year-end-2026">31 December · Becoming a game</a>
     </nav>
 
     <h2 class="cloudspire-journal-heading">Development journal</h2>
@@ -152,6 +162,64 @@
           <p>The next challenge is to turn more of the tower into connected, satisfying spaces, improve the materials and atmosphere, and explore the experience in VR. I want to see whether an agent can build not just beautiful scenery, but a world that rewards curiosity.</p>
         </div>
       </div>
+    </article>
+
+    <article class="cloudspire-entry" id="year-end-2026" aria-labelledby="year-end-title">
+      <p class="cloudspire-date"><time datetime="2026-12-31">31 December 2026</time></p>
+      <h2 id="year-end-title">The tower is becoming a game!</h2>
+      <p>In the space of two days, Cloudspire has grown into a 1,250-metre tower surrounded by mountains, forests, a great lake and ruined aqueducts. The spindly side towers have spiral stairs and furnished rooms, and the bridges can give way to floating stepping stones. Photographed limestone, richer vegetation and more detailed materials are starting to bring the original vision to life.</p>
+      <p>There is a Grand Library stretching across many floors, a Quiet Garden with an orchard and a great oak with a swing, a sunlit study, a mage cathedral, and a gravity chamber where water and stone behave rather differently. The pool terrace has been a particularly useful experiment in bringing the Chisel concept imagery closer to the real, navigable game.</p>
+      <div class="cloudspire-gallery">
+        <figure>
+          <a href="/assets/cloudspire/pool-terrace-2026-12-31.webp" target="_blank" rel="noopener"><img src="/assets/cloudspire/pool-terrace-2026-12-31.webp" width="960" height="495" alt="Warm stone, hanging plants, ornate Gothic arches and an elevated turquoise pool" loading="lazy" decoding="async"></a>
+          <figcaption>The updated pool terrace, rendered live in the game.</figcaption>
+        </figure>
+        <figure>
+          <a href="/assets/cloudspire/quiet-garden.webp" target="_blank" rel="noopener"><img src="/assets/cloudspire/quiet-garden.webp" width="960" height="513" alt="A rope swing suspended from a large oak in a sunny elevated orchard" loading="lazy" decoding="async"></a>
+          <figcaption>The Quiet Garden: a place to pause high above the valley.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Magic, flight and friends</h3>
+      <p>I can now draw runes to summon a fireball, make it more powerful with another gesture, and throw it. Fire lights the stone, leaves scorch marks, goes out in water and can knock people or floating stones about. There is also a first-person body with gloved hands, boots and a ragged cloak that responds to the wind.</p>
+      <p>Multiplayer has taken a big step forward: the prototype can create rooms that friends join with a link or a short code, and players can see and cast spells at one another. It has been tested between two browsers, though a proper remote multiplayer playtest is still ahead.</p>
+      <div class="cloudspire-gallery">
+        <figure>
+          <a href="/assets/cloudspire/rune-casting.webp" target="_blank" rel="noopener"><img src="/assets/cloudspire/rune-casting.webp" width="960" height="573" alt="A gloved hand drawing a glowing triangular rune beside the pool" loading="lazy" decoding="async"></a>
+          <figcaption>Drawing the runes that summon fire.</figcaption>
+        </figure>
+        <figure>
+          <a href="/assets/cloudspire/library-fire.webp" target="_blank" rel="noopener"><img src="/assets/cloudspire/library-fire.webp" width="960" height="573" alt="A large magical flame hovering over a hand in a towering library with bookshelves and stained glass" loading="lazy" decoding="async"></a>
+          <figcaption>A more powerful fire spell in the Grand Library.</figcaption>
+        </figure>
+      </div>
+
+      <h3>The tower is coming alive</h3>
+      <p>Gulls circle the spires, a pair of gryphons inhabits the upper tower, and the Gallery of Sleepers has 26 gargoyles that creep towards you when nobody is looking. Fire wakes them up. The first encounter is built; their behaviour and combat still need to be playtested.</p>
+      <p>Sound is becoming just as important as the visuals: the tower has different musical themes, spatial wind and water sounds, crackling fires, pages turning and footsteps that vary with the surface beneath you.</p>
+      <div class="cloudspire-gallery">
+        <figure>
+          <a href="/assets/cloudspire/gryphon-flight.webp" target="_blank" rel="noopener"><img src="/assets/cloudspire/gryphon-flight.webp" width="960" height="573" alt="A golden-brown gryphon flying past the tower with its enormous wings extended" loading="lazy" decoding="async"></a>
+          <figcaption>A gryphon in flight, with animated wings and body.</figcaption>
+        </figure>
+        <figure>
+          <a href="/assets/cloudspire/waking-gargoyle.webp" target="_blank" rel="noopener"><img src="/assets/cloudspire/waking-gargoyle.webp" width="960" height="513" alt="A stone gargoyle with fiery cracks glowing across its body in a vaulted corridor" loading="lazy" decoding="async"></a>
+          <figcaption>A gargoyle awoken by fire in the Gallery of Sleepers.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Learning how to climb</h3>
+      <div class="cloudspire-split">
+        <figure>
+          <a href="/assets/cloudspire/upward-rain.webp" target="_blank" rel="noopener"><img src="/assets/cloudspire/upward-rain.webp" width="800" height="423" alt="Looking upwards into a tall Gothic chamber full of suspended droplets and streams of water" loading="lazy" decoding="async"></a>
+          <figcaption>The Upward Rain: water rising through the tower.</figcaption>
+        </figure>
+        <div>
+          <p>The Upward Rain carries you towards the Wind Bridges, and there is a bottle you can fill at the Gravity Hall's black pool to temporarily make yourself lighter. A charged jump lets you crouch and leap higher. A new climb mode experiments with starting without magic and gradually learning fire, lightness and flight on the way up; free exploration is still available.</p>
+          <p>The tower has run in my HP Reverb G2 headset, which was tremendous fun, but the outdoor frame rate and motion comfort still need work. The next challenge is to turn all these pieces into a satisfying game, not simply a beautiful place to fly around.</p>
+        </div>
+      </div>
+      <p class="note">All screenshots in this entry are from the running prototype, not generated concept art.</p>
     </article>
 
     <p><a href="/projects.html" class="btn btn-primary mt-4">← Back to Projects</a></p>

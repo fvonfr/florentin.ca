@@ -30,3 +30,9 @@ Append dated entries for consequential decisions, rationale, discoveries, failed
 
 - Reorganized the existing Cloudspire public page into chronological entries for May 18–20 (original vision and Blender feedback loop), September 14 (modular composition, browser-first validation and human-scale geometry), and December 29 (walkable prototype and Chisel experiments). Dates and early implementation history are drawn from contemporaneous project notes. The latest local implementation remains subject to confirmation; concept imagery is still clearly separate from prototype screenshots.
 - Retained the established project URL, project card, and all previously published artwork; no private source or prototype build was added.
+
+## 2026-12-31 — Cloudspire gameplay and year-end update
+
+- Added the supplied December 30 gameplay recording as a native, click-to-play H.264 MP4 (52 seconds, no audio, about 5 MB) with a poster and no preload. The recording predates the latest magic and multiplayer changes. The original recording remains untouched.
+- Added a dated development journal entry with actual in-game screenshots selected from the game's development documentation, cropped from labeled contact sheets and converted to WebP. Retained the chronological history and the explicitly labeled concept-art card. No source, audio libraries, or playable game build were published.
+- The update distinguishes implemented features from remaining playtesting and VR performance work. Local static HTML and media-link checks passed and the MP4 decoded in full; local browser rendering was unavailable because its executable was missing. Live deployment/layout verification is separate.
