@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cloudspire - Florentin von Frankenberg</title>
-  <meta name="description" content="Cloudspire is an AI-assisted worldbuilding experiment: a colossal wizard tower with flight, rune-cast magic, multiplayer and experimental VR. Watch gameplay and follow its development journal.">
+  <meta name="description" content="Explore Cloudspire, a wizard tower with rune-cast magic, multiplayer and experimental VR. Watch gameplay and see how gusts of wind can carry you up the tower.">
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
   <link href="/css/site.css" rel="stylesheet">
@@ -33,10 +33,11 @@
   .cloudspire-gallery a, .cloudspire-feature a { display:block; }
   .cloudspire-feature { margin:1.6rem 0 2.6rem; }
   .cloudspire-gameplay video { display:block; width:100%; height:auto; aspect-ratio:960 / 550; background:#192a2e; border-radius:3px; }
-  .cloudspire-journal-nav { display:flex; flex-wrap:wrap; gap:.7rem 1.4rem; margin:1.8rem 0 2.7rem; padding:1rem 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:.9rem; font-weight:650; }
+  .cloudspire-journal-nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.7rem 1.4rem; margin:1.8rem 0 2.7rem; padding:1rem 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:.9rem; font-weight:650; }
+  .cloudspire-journal-nav a { padding:0; font-size:inherit; font-weight:inherit; }
   body.site .cloudspire-journal-heading { margin:2.8rem 0 1.3rem; }
   .cloudspire-entry { border-top:1px solid var(--line); margin:0 0 3rem; padding-top:1.8rem; scroll-margin-top:1.5rem; }
-  body.site .cloudspire-date { font-size:.82rem; color:var(--forest); font-weight:750; letter-spacing:.015em; margin:0 0 .45rem; }
+  body.site .cloudspire-number { font-size:.82rem; color:var(--forest); font-weight:750; letter-spacing:.015em; margin:0 0 .45rem; }
   body.site .cloudspire-entry > h2 { margin:.1rem 0 1.2rem; }
   .cloudspire-split { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr); align-items:start; gap:1.6rem; margin:1.6rem 0 2rem; }
   .cloudspire-split figure { margin:0; min-width:0; }
@@ -62,25 +63,27 @@
     <p class="lede">An experiment in building a vast, explorable wizard tower with AI agents. Cloudspire is a place of impossible heights, Gothic stonework, hanging gardens and waterfalls — a world I want to be able to enter, rather than simply imagine.</p>
 
     <p>The goal is twofold: to create a VR experience built around wonder, exploration and discovery, and to find out whether an AI agent can build the world through natural-language direction alone, without me modelling, painting or placing its geometry by hand. Learning magic would give the tower new meaning: climbing, gliding and flying between spires, discovering gardens, rooms and places that were previously out of reach.</p>
+    <p><a class="project-link" href="#entry-5">Latest entry · Reading the wind ↓</a></p>
     <figure class="cloudspire-feature cloudspire-gameplay" aria-labelledby="gameplay-caption">
-      <video controls playsinline preload="none" poster="/assets/cloudspire/gameplay-poster.webp" width="960" height="550" aria-label="Cloudspire gameplay walkthrough, recorded 30 December 2026">
-        <source src="/assets/cloudspire/gameplay-2026-12-30.mp4" type="video/mp4">
-        Your browser cannot play the video. <a href="/assets/cloudspire/gameplay-2026-12-30.mp4">Watch the MP4 recording.</a>
+      <video controls playsinline preload="none" poster="/assets/cloudspire/gameplay-poster.webp" width="960" height="550" aria-label="Early Cloudspire gameplay walkthrough">
+        <source src="/assets/cloudspire/gameplay.mp4" type="video/mp4">
+        Your browser cannot play the video. <a href="/assets/cloudspire/gameplay.mp4">Watch the MP4 recording.</a>
       </video>
-      <figcaption id="gameplay-caption">Gameplay, recorded 30 December 2026 (52 seconds, silent recording): flying around the tower, looking down at the valley and entering the Gravity Hall. The recording predates the new multiplayer and spellcasting features. <a href="#year-end-2026">Read the latest development update.</a></figcaption>
+      <figcaption id="gameplay-caption">A silent, 52-second flight around the tower, looking down at the valley and entering the Gravity Hall. I recorded this before adding multiplayer and spellcasting.</figcaption>
     </figure>
 
     <nav class="cloudspire-journal-nav" aria-label="Development journal entries">
-      <a href="#may-2026">May · First experiments</a>
-      <a href="#september-2026">September · A different approach</a>
-      <a href="#december-2026">29 December · Walking the tower</a>
-      <a href="#year-end-2026">31 December · Becoming a game</a>
+      <a href="#entry-1">Entry 1 · First experiments</a>
+      <a href="#entry-2">Entry 2 · A different approach</a>
+      <a href="#entry-3">Entry 3 · Walking the tower</a>
+      <a href="#entry-4">Entry 4 · Becoming a game</a>
+      <a href="#entry-5">Entry 5 · Reading the wind</a>
     </nav>
 
     <h2 class="cloudspire-journal-heading">Development journal</h2>
 
-    <article class="cloudspire-entry" id="may-2026" aria-labelledby="may-title">
-      <p class="cloudspire-date"><time datetime="2026-05-18">18</time>–<time datetime="2026-05-20">20 May 2026</time></p>
+    <article class="cloudspire-entry" id="entry-1" aria-labelledby="may-title">
+      <p class="cloudspire-number" id="may-2026">Entry 1</p>
       <h2 id="may-title">Can an AI agent build a world from a vision?</h2>
       <p>I started with a visual idea: a colossal tower suspended high in the sky, full of peaceful gardens, extraordinary architecture and places to discover. I gave the agent reference artwork and a written description of the tower, and asked it to turn that into a structured specification.</p>
       <p>The first approach was a deliberately simple feedback loop:</p>
@@ -93,17 +96,17 @@
       <p>I wanted to see whether an agent could work the way a person does: build, look, judge, fix. Rather than ask it to produce a perfect model in one go, I hoped to give it a toolset that would let it improve a world over time.</p>
       <div class="cloudspire-gallery">
         <figure>
-          <img src="/photos/projects/cloudspire-reference.jpg" alt="Original concept artwork of a vast white and gold tower rising through clouds, with waterfalls and trees on its terraces" loading="lazy">
+          <img src="/photos/projects/cloudspire-reference.jpg" width="1120" height="1400" alt="Original concept artwork of a vast white and gold tower rising through clouds, with waterfalls and trees on its terraces" loading="lazy">
           <figcaption>The original vision: a tower of impossible verticality, suspended greenery and flowing water.</figcaption>
         </figure>
         <figure>
-          <img src="/photos/projects/cloudspire-render.jpg" alt="Early Blender render of a pale blue and cream tower with many spires, ledges and hanging greenery" loading="lazy">
+          <img src="/photos/projects/cloudspire-render.jpg" width="800" height="1000" alt="Early Blender render of a pale blue and cream tower with many spires, ledges and hanging greenery" loading="lazy">
           <figcaption>One of the agent's early procedural Blender renders, around its thirtieth try.</figcaption>
         </figure>
       </div>
       <div class="cloudspire-split">
         <figure>
-          <img src="/photos/projects/cloudspire-render-close.jpg" alt="Early close-up Blender render looking up at a tower's buttress, with gold caps on its columns" loading="lazy">
+          <img src="/photos/projects/cloudspire-render-close.jpg" width="800" height="1000" alt="Early close-up Blender render looking up at a tower's buttress, with gold caps on its columns" loading="lazy">
           <figcaption>Getting a closer look at the geometry.</figcaption>
         </figure>
         <div>
@@ -114,8 +117,8 @@
       </div>
     </article>
 
-    <article class="cloudspire-entry" id="september-2026" aria-labelledby="september-title">
-      <p class="cloudspire-date"><time datetime="2026-09-14">14 September 2026</time></p>
+    <article class="cloudspire-entry" id="entry-2" aria-labelledby="september-title">
+      <p class="cloudspire-number" id="september-2026">Entry 2</p>
       <h2 id="september-title">From generating geometry to composing architecture</h2>
       <p>After a long pause, I tried another approach: instead of generating every piece of geometry from scratch, have the agent assemble the tower from a vocabulary of reusable 3D building components. We used simple, free CC0 architectural kits from Kenney, not because they matched the intended aesthetic, but to test whether the composition itself worked.</p>
       <p>Surprisingly, one kit-based assembly came closer to the overall shape of the tower than roughly thirty iterations of the previous Blender approach. It was still visually primitive, with little detail and no polished materials, but it captured the central shaft and the hanging offshoots much better.</p>
@@ -124,8 +127,8 @@
       <p>One of the most interesting discoveries was that simply enlarging architectural pieces did not make the tower feel enormous. It made normal buildings look strangely out of scale. Tiling the shafts with thousands of human-sized wall sections and viewing them from eye level was much more promising. We built a rudimentary first-person viewer to test that idea, although the tower was still largely untextured and lacked the gardens, water and ornate details I wanted.</p>
     </article>
 
-    <article class="cloudspire-entry" id="december-2026" aria-labelledby="december-title">
-      <p class="cloudspire-date"><time datetime="2026-12-29">29 December 2026</time></p>
+    <article class="cloudspire-entry" id="entry-3" aria-labelledby="december-title">
+      <p class="cloudspire-number" id="december-2026">Entry 3</p>
       <h2 id="december-title">From an image to a place</h2>
       <p>Today the browser prototype reached an exciting milestone. I can actually wander through parts of the tower at eye level, jump, fly, and look up at hundreds of metres of architecture overhead. The latest screenshot reports nine tower shafts and 25,367 human-scale pieces. There are ornate arches, blue and gold windows, balconies, pools, trees, vines and the beginnings of cascading waterfalls.</p>
       <figure class="cloudspire-feature">
@@ -164,14 +167,14 @@
       </div>
     </article>
 
-    <article class="cloudspire-entry" id="year-end-2026" aria-labelledby="year-end-title">
-      <p class="cloudspire-date"><time datetime="2026-12-31">31 December 2026</time></p>
+    <article class="cloudspire-entry" id="entry-4" aria-labelledby="year-end-title">
+      <p class="cloudspire-number" id="year-end-2026">Entry 4</p>
       <h2 id="year-end-title">The tower is becoming a game!</h2>
       <p>In the space of two days, Cloudspire has grown into a 1,250-metre tower surrounded by mountains, forests, a great lake and ruined aqueducts. The spindly side towers have spiral stairs and furnished rooms, and the bridges can give way to floating stepping stones. Photographed limestone, richer vegetation and more detailed materials are starting to bring the original vision to life.</p>
       <p>There is a Grand Library stretching across many floors, a Quiet Garden with an orchard and a great oak with a swing, a sunlit study, a mage cathedral, and a gravity chamber where water and stone behave rather differently. The pool terrace has been a particularly useful experiment in bringing the Chisel concept imagery closer to the real, navigable game.</p>
       <div class="cloudspire-gallery">
         <figure>
-          <a href="/assets/cloudspire/pool-terrace-2026-12-31.webp" target="_blank" rel="noopener"><img src="/assets/cloudspire/pool-terrace-2026-12-31.webp" width="960" height="495" alt="Warm stone, hanging plants, ornate Gothic arches and an elevated turquoise pool" loading="lazy" decoding="async"></a>
+          <a href="/assets/cloudspire/pool-terrace.webp" target="_blank" rel="noopener"><img src="/assets/cloudspire/pool-terrace.webp" width="960" height="495" alt="Warm stone, hanging plants, ornate Gothic arches and an elevated turquoise pool" loading="lazy" decoding="async"></a>
           <figcaption>The updated pool terrace, rendered live in the game.</figcaption>
         </figure>
         <figure>
@@ -220,6 +223,46 @@
         </div>
       </div>
       <p class="note">All screenshots in this entry are from the running prototype, not generated concept art.</p>
+    </article>
+
+    <article class="cloudspire-entry" id="entry-5" aria-labelledby="wind-title">
+      <p class="cloudspire-number">Entry 5</p>
+      <h2 id="wind-title">Reading the wind</h2>
+      <p>I thought you’d have to find the Windpipe before you could fly. Now I’m not so sure.</p>
+      <p>The Windpipe is a little musical instrument hidden somewhere up in the tower. Play a note and, a moment later, a gust of wind obligingly blows you in the direction you asked for. Claude drew little white streaks in the air so I could see what I was doing.</p>
+      <p>Well, we have day and night now, and weather. The stone darkens in the rain, except where it’s sheltered by an arch or a balcony. And Claude used those same little white streaks for the wind blowing in off the lake.</p>
+      <p>Which means I can stand on a balcony, see a gust coming, wait for it to hit the wall and turn upwards… and <em>jump!</em></p>
+      <figure class="cloudspire-feature">
+        <a href="/assets/cloudspire/airflow.webp" target="_blank" rel="noopener"><img src="/assets/cloudspire/airflow.webp" width="1800" height="1400" alt="Four overhead views of a simulated gust. Streaks bend around the central tower and curl into eddies between the smaller spires as the gust passes." loading="lazy" decoding="async"></a>
+        <figcaption>Claude’s airflow simulation, looking down. The grey circles are slices through the towers. The top two views are both at 500 metres, just four and a half seconds apart. Look at the little whirlwinds left behind! Below, the same gust at 850 and 290 metres.</figcaption>
+      </figure>
+      <p>In the desktop version, a sip from the black pool in the Gravity Hall makes you light enough for a good gust to carry you up several storeys. We’re experimenting with how the air curls around the spires and what happens in the shelter of the tower.</p>
+      <p>I’d love for somebody to watch a gryphon circling the tower, getting higher and higher without flapping its wings, and suddenly think, <em>hang on a minute… I can do that.</em></p>
+      <div class="cloudspire-gallery">
+        <figure>
+          <a href="/assets/cloudspire/calling-the-wind.jpg" target="_blank" rel="noopener"><img src="/assets/cloudspire/calling-the-wind.jpg" width="640" height="360" alt="An open book titled Of Calling the Wind, with a drawing of organ pipes and a clue to the Windpipe’s whereabouts" loading="lazy" decoding="async"></a>
+          <figcaption>A clue to the whereabouts of the Windpipe.</figcaption>
+        </figure>
+        <figure>
+          <a href="/assets/cloudspire/windpipe.jpg" target="_blank" rel="noopener"><img src="/assets/cloudspire/windpipe.jpg" width="640" height="360" alt="A tiny set of golden pipes on a cluttered desk beside an armillary sphere and a candle" loading="lazy" decoding="async"></a>
+          <figcaption>And there it is, right where somebody left it.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Meanwhile, down in the forest…</h3>
+      <p>There’s a 680-metre walk from the ruined causeway on the lake to the front doors. Little leafstalkers scurry away through the ferns. The big ones will stop and stare back at you. Turn your back and they’ll start circling.</p>
+      <p>They’re afraid of fire, which gives me a rather good reason to hang on to a fireball once I’ve conjured it.</p>
+      <div class="cloudspire-gallery">
+        <figure>
+          <a href="/assets/cloudspire/leafstalker.jpg" target="_blank" rel="noopener"><img src="/assets/cloudspire/leafstalker.jpg" width="960" height="540" alt="A large green reptile with yellow eyes crouched among the ferns on the forest path" loading="lazy" decoding="async"></a>
+          <figcaption>One of the big ones.</figcaption>
+        </figure>
+        <figure>
+          <a href="/assets/cloudspire/shield.jpg" target="_blank" rel="noopener"><img src="/assets/cloudspire/shield.jpg" width="960" height="540" alt="A crackling violet shield suspended over a red carpet in the tower" loading="lazy" decoding="async"></a>
+          <figcaption>Draw a horizontal line in the air and you get about a second of protection.</figcaption>
+        </figure>
+      </div>
+      <p>If you’re badly hurt you can hear your heart pounding, your vision starts to go dark and you actually limp. There’s a healing spell. The book that teaches it is just <em>inside</em> the front doors.</p>
     </article>
 
     <p><a href="/projects.html" class="btn btn-primary mt-4">← Back to Projects</a></p>
